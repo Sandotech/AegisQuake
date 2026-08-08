@@ -24,7 +24,7 @@ defineProps({
 
 <style scoped>
 .hero-card {
-    background: linear-gradient(135deg, #1b4ef5 0%, #3874ff 50%, #5996ff 100%);
+    background: linear-gradient(135deg, #121358 0%, #232F72 50%, #2F578A 100%);
     border-radius: var(--radio-xl);
     padding: var(--espacio-2xl) var(--espacio-xl);
     color: white;
@@ -36,20 +36,20 @@ defineProps({
 .hero-card::before {
     content: "";
     position: absolute;
-    top: -50%;
-    right: -20%;
-    width: 60%;
-    height: 200%;
+    top: -40%;
+    right: -15%;
+    width: 50%;
+    height: 180%;
     background: radial-gradient(
         circle,
-        rgba(255, 255, 255, 0.1) 0%,
+        rgba(54, 173, 163, 0.15) 0%,
         transparent 60%
     );
     pointer-events: none;
 }
 
-:global([data-theme="dark"]) .hero-card {
-    background: linear-gradient(135deg, #0e2a9a 0%, #1b4ef5 100%);
+:global([data-theme="light"]) .hero-card {
+    background: linear-gradient(135deg, #121358 0%, #232F72 100%);
 }
 
 .hero-card__saludo {
@@ -60,12 +60,13 @@ defineProps({
 
 .hero-card__etiqueta {
     display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.7rem;
+    font-weight: var(--font-bold);
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 0.25rem 0.75rem;
+    background: rgba(54, 173, 163, 0.25);
+    color: #36ADA3;
+    padding: 0.25rem 0.85rem;
     border-radius: var(--radio-completo);
     margin-bottom: var(--espacio-md);
 }
@@ -73,13 +74,13 @@ defineProps({
 .hero-card__titulo {
     color: white;
     font-size: clamp(1.75rem, 4vw, 2.5rem);
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     line-height: 1.1;
     margin: 0 0 var(--espacio-sm);
 }
 
 .hero-card__descripcion {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.75);
     font-size: 1rem;
     margin: 0;
     max-width: 480px;

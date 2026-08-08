@@ -270,7 +270,7 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
 }
 
 .hero {
-    background: linear-gradient(135deg, #1b4ef5 0%, #3874ff 50%, #5996ff 100%);
+    background: linear-gradient(135deg, #121358 0%, #232F72 50%, #2F578A 100%);
     border-radius: var(--radio-xl);
     padding: var(--espacio-2xl) var(--espacio-xl);
     color: white;
@@ -279,8 +279,8 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
     overflow: hidden;
 }
 
-:global([data-theme="dark"]) .hero {
-    background: linear-gradient(135deg, #0e2a9a 0%, #1b4ef5 100%);
+:global([data-theme="light"]) .hero {
+    background: linear-gradient(135deg, #121358 0%, #232F72 100%);
 }
 
 .hero__contenido {
@@ -354,7 +354,7 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
 }
 
 .estado-card__valor--activo {
-    color: #b9f6ca;
+    color: #36ADA3;
 }
 
 .estado-card__hora {
@@ -384,8 +384,8 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
     border-radius: var(--radio-lg);
     display: grid;
     place-items: center;
-    background: var(--color-exito-claro);
-    color: var(--color-exito-oscuro);
+    background: rgba(54, 173, 163, 0.12);
+    color: #36ADA3;
     flex-shrink: 0;
     transition: background var(--transicion-normal),
         color var(--transicion-normal), box-shadow var(--transicion-normal);
@@ -428,11 +428,11 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
 }
 
 .semaforo--normal {
-    border-color: var(--color-exito);
+    border-color: #36ADA3;
 }
 
 .semaforo--normal .semaforo__titulo {
-    color: var(--color-exito-oscuro);
+    color: #36ADA3;
 }
 
 .semaforo--advertencia {
@@ -452,7 +452,7 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
 }
 
 :global([data-theme="dark"]) .semaforo--normal .semaforo__titulo {
-    color: #81c784;
+    color: #36ADA3;
 }
 
 :global([data-theme="dark"]) .semaforo--advertencia .semaforo__titulo {
@@ -560,7 +560,7 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
     position: absolute;
     top: 0;
     bottom: 0;
-    background: linear-gradient(90deg, var(--color-secundario), var(--color-principal));
+    background: linear-gradient(90deg, #2F578A, #36ADA3);
     border-radius: var(--radio-completo);
     transition: left var(--transicion-normal), width var(--transicion-normal);
 }
@@ -599,8 +599,8 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
     border-radius: var(--radio-lg);
     display: grid;
     place-items: center;
-    background: var(--color-exito-claro);
-    color: var(--color-exito-oscuro);
+    background: rgba(54, 173, 163, 0.12);
+    color: #36ADA3;
     flex-shrink: 0;
     transition: background var(--transicion-normal),
         color var(--transicion-normal);

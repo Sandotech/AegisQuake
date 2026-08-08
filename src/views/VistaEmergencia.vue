@@ -541,7 +541,7 @@ function llamarContacto(telefono) {
 
 /* ===== HERO ===== */
 .hero {
-    background: linear-gradient(135deg, #1b4ef5 0%, #3874ff 50%, #5996ff 100%);
+    background: linear-gradient(135deg, #121358 0%, #232F72 50%, #2F578A 100%);
     border-radius: var(--radio-xl);
     padding: var(--espacio-2xl) var(--espacio-xl);
     color: white;
@@ -553,20 +553,20 @@ function llamarContacto(telefono) {
 .hero::before {
     content: "";
     position: absolute;
-    top: -50%;
-    right: -20%;
-    width: 60%;
-    height: 200%;
+    top: -40%;
+    right: -15%;
+    width: 50%;
+    height: 180%;
     background: radial-gradient(
         circle,
-        rgba(255, 255, 255, 0.1) 0%,
+        rgba(54, 173, 163, 0.15) 0%,
         transparent 60%
     );
     pointer-events: none;
 }
 
-:global([data-theme="dark"]) .hero {
-    background: linear-gradient(135deg, #0e2a9a 0%, #1b4ef5 100%);
+:global([data-theme="light"]) .hero {
+    background: linear-gradient(135deg, #121358 0%, #232F72 100%);
 }
 
 .hero__contenido {
@@ -765,15 +765,15 @@ function llamarContacto(telefono) {
 }
 
 .selector-tarjeta:hover {
-    border-color: var(--color-principal);
+    border-color: var(--color-acento);
     transform: translateY(-2px);
     box-shadow: var(--sombra-md);
 }
 
 .selector-tarjeta.activa {
-    border-color: var(--color-principal);
-    background: var(--color-principal);
-    color: white;
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: #0a0c1e;
     box-shadow: var(--sombra-md);
 }
 
@@ -829,8 +829,8 @@ function llamarContacto(telefono) {
 :global([data-theme="dark"]) .mochila-progreso {
     background: linear-gradient(
         135deg,
-        rgba(67, 160, 71, 0.15) 0%,
-        rgba(253, 216, 53, 0.1) 100%
+        rgba(54, 173, 163, 0.12) 0%,
+        rgba(47, 87, 138, 0.1) 100%
     );
 }
 
@@ -862,15 +862,15 @@ function llamarContacto(telefono) {
 .mochila-progreso-etiqueta {
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--color-exito-oscuro);
+    color: #2F578A;
     padding: 0.2rem 0.75rem;
-    background: rgba(67, 160, 71, 0.15);
+    background: rgba(47, 87, 138, 0.12);
     border-radius: var(--radio-completo);
 }
 
 :global([data-theme="dark"]) .mochila-progreso-etiqueta {
-    color: var(--color-exito);
-    background: rgba(67, 160, 71, 0.2);
+    color: #5b8fc4;
+    background: rgba(47, 87, 138, 0.2);
 }
 
 .mochila-barra {
@@ -883,7 +883,7 @@ function llamarContacto(telefono) {
 .mochila-barra-relleno {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--color-exito) 0%, #66bb6a 100%);
+    background: linear-gradient(90deg, #36ADA3 0%, #2F578A 100%);
     border-radius: var(--radio-completo);
     transition: width var(--transicion-lenta);
 }
@@ -957,9 +957,9 @@ function llamarContacto(telefono) {
 
 .contacto-input__campo:focus {
     outline: none;
-    border-color: var(--color-principal);
+    border-color: var(--color-acento);
     background: var(--color-superficie);
-    box-shadow: 0 0 0 3px rgba(27, 78, 245, 0.1);
+    box-shadow: 0 0 0 3px rgba(54, 173, 163, 0.15);
 }
 
 .contacto-input__llamar {
@@ -968,8 +968,8 @@ function llamarContacto(telefono) {
     justify-content: center;
     width: 40px;
     height: 40px;
-    background: var(--color-exito);
-    color: white;
+    background: var(--color-acento);
+    color: #0a0c1e;
     border-radius: var(--radio-md);
     text-decoration: none;
     transition: all var(--transicion-rapida);
@@ -977,7 +977,7 @@ function llamarContacto(telefono) {
 }
 
 .contacto-input__llamar:hover {
-    background: var(--color-exito-oscuro);
+    background: #4dc4b9;
     transform: scale(1.05);
 }
 

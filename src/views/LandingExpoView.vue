@@ -19,6 +19,6 @@ export default {
 .landing-page-wrapper {
   width: 100%;
   min-height: 100vh;
-  background-color: #f8fafc;
+  background-color: var(--color-fondo);
 }
 </style>
