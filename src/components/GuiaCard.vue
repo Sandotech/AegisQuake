@@ -78,7 +78,7 @@ defineProps({
 }
 
 .guia-card--inundacion .guia-card__hero {
-    background: linear-gradient(135deg, #0d47a1 0%, #1b4ef5 100%);
+    background: linear-gradient(135deg, #232F72 0%, #2F578A 100%);
 }
 
 .guia-card--incendio .guia-card__hero {

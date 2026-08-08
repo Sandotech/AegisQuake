@@ -10,8 +10,8 @@
     >
         <span class="fab__punto" aria-hidden="true"></span>
         <svg
-            width="24"
-            height="24"
+            width="22"
+            height="22"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -35,30 +35,30 @@
     display: flex;
     align-items: center;
     gap: var(--espacio-sm);
-    padding: var(--espacio-md) var(--espacio-lg);
+    padding: 0.75rem 1.25rem;
     background: var(--color-critico);
     color: white;
     border-radius: var(--radio-completo);
     text-decoration: none;
-    font-weight: 700;
-    font-size: 0.95rem;
-    box-shadow: 0 8px 24px rgba(229, 57, 53, 0.4);
+    font-weight: var(--font-bold);
+    font-size: 0.9rem;
+    box-shadow: 0 6px 20px rgba(229, 57, 53, 0.35);
     z-index: 30;
     transition: all var(--transicion-rapida);
-    animation: pulsoFab 2s ease-in-out infinite;
+    animation: pulsoFab 2.5s ease-in-out infinite;
 }
 
 .fab:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 12px 32px rgba(229, 57, 53, 0.5);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 10px 28px rgba(229, 57, 53, 0.45);
 }
 
 .fab__punto {
     position: absolute;
-    top: 8px;
-    right: 12px;
-    width: 8px;
-    height: 8px;
+    top: 6px;
+    right: 10px;
+    width: 7px;
+    height: 7px;
     background: white;
     border-radius: 50%;
     animation: pulsoPunto 1.5s ease-in-out infinite;
@@ -66,18 +66,19 @@
 
 .fab__texto {
     font-family: var(--fuente-titulos);
-    font-size: 1.1rem;
+    font-size: 1rem;
+    font-weight: var(--font-extrabold);
 }
 
 @keyframes pulsoFab {
     0%,
     100% {
-        box-shadow: 0 8px 24px rgba(229, 57, 53, 0.4),
-            0 0 0 0 rgba(229, 57, 53, 0.4);
+        box-shadow: 0 6px 20px rgba(229, 57, 53, 0.35),
+            0 0 0 0 rgba(229, 57, 53, 0.3);
     }
     50% {
-        box-shadow: 0 8px 24px rgba(229, 57, 53, 0.4),
-            0 0 0 12px rgba(229, 57, 53, 0);
+        box-shadow: 0 6px 20px rgba(229, 57, 53, 0.35),
+            0 0 0 10px rgba(229, 57, 53, 0);
     }
 }
 
@@ -88,8 +89,8 @@
         transform: scale(1);
     }
     50% {
-        opacity: 0.5;
-        transform: scale(1.3);
+        opacity: 0.4;
+        transform: scale(1.4);
     }
 }
 
@@ -97,7 +98,7 @@
     .fab {
         bottom: var(--espacio-md);
         right: var(--espacio-md);
-        padding: var(--espacio-sm) var(--espacio-md);
+        padding: 0.6rem 1rem;
     }
 }
 </style>

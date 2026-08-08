@@ -14,8 +14,8 @@ const config = useConfiguracionStore();
         <svg
             v-if="config.tema === 'light'"
             class="icono-sol"
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -29,8 +29,8 @@ const config = useConfiguracionStore();
         <svg
             v-else
             class="icono-luna"
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -45,22 +45,25 @@ const config = useConfiguracionStore();
 
 <style scoped>
 .icono-boton {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: transparent;
-    border: 1px solid var(--color-borde);
+    border: none;
     border-radius: var(--radio-md);
-    color: var(--color-texto);
+    color: var(--color-texto-secundario);
     cursor: pointer;
     transition: all var(--transicion-rapida);
 }
 
 .icono-boton:hover {
-    background: var(--color-fondo);
-    border-color: var(--color-principal);
+    background: var(--color-acento);
+    color: var(--color-acento);
+}
+
+:global([data-theme="light"]) .icono-boton:hover {
     color: var(--color-principal);
 }
 </style>

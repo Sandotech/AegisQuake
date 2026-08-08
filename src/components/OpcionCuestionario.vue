@@ -60,24 +60,24 @@ const clases = computed(() => ({
 }
 
 .opcion:hover {
-    border-color: var(--color-terciario);
+    border-color: var(--color-acento);
     transform: translateY(-1px);
     box-shadow: var(--sombra-md);
 }
 
 .opcion:hover::before {
-    border-color: var(--color-principal);
+    border-color: var(--color-acento);
 }
 
 .opcion.seleccionada {
-    border-color: var(--color-principal);
-    background: var(--color-acento);
-    box-shadow: 0 0 0 3px rgba(27, 78, 245, 0.15);
+    border-color: var(--color-acento);
+    background: rgba(54, 173, 163, 0.08);
+    box-shadow: 0 0 0 3px rgba(54, 173, 163, 0.15);
 }
 
 .opcion.seleccionada::before {
-    background: var(--color-principal);
-    border-color: var(--color-principal);
+    background: var(--color-acento);
+    border-color: var(--color-acento);
     box-shadow: inset 0 0 0 3px var(--color-superficie);
 }
 
@@ -113,7 +113,7 @@ const clases = computed(() => ({
 }
 
 :global([data-theme="dark"]) .opcion.seleccionada {
-    background: rgba(27, 78, 245, 0.15);
+    background: rgba(54, 173, 163, 0.15);
 }
 
 :global([data-theme="dark"]) .opcion.correcta {

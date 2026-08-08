@@ -455,7 +455,7 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 
 .progreso-relleno {
     height: 100%;
-    background: linear-gradient(90deg, var(--color-principal), var(--color-secundario));
+    background: linear-gradient(90deg, #36ADA3, #2F578A);
     border-radius: var(--radio-completo);
     transition: width var(--transicion-normal);
     width: 0%;
@@ -501,8 +501,8 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    background: var(--color-acento);
-    color: var(--color-principal);
+    background: rgba(54, 173, 163, 0.12);
+    color: #36ADA3;
     padding: 0.3rem 0.85rem;
     border-radius: var(--radio-completo);
     margin-bottom: var(--espacio-md);
@@ -557,11 +557,11 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 }
 
 .explicacion--correcta {
-    border-left-color: var(--color-exito);
+    border-left-color: var(--color-acento);
 }
 
 .explicacion--correcta .explicacion__etiqueta {
-    color: var(--color-exito-oscuro);
+    color: #36ADA3;
 }
 
 .explicacion--incorrecta {
@@ -605,13 +605,14 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 }
 
 .boton-principal {
-    background: var(--color-principal);
-    color: white;
+    background: var(--color-acento);
+    color: #0a0c1e;
+    font-weight: var(--font-bold);
     box-shadow: var(--sombra-md);
 }
 
 .boton-principal:hover:not(:disabled) {
-    background: var(--color-secundario);
+    background: #4dc4b9;
     transform: translateY(-2px);
     box-shadow: var(--sombra-lg);
 }
@@ -623,13 +624,13 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 
 .boton-secundario {
     background: transparent;
-    color: var(--color-principal);
+    color: var(--color-acento);
     border: 2px solid var(--color-borde);
 }
 
 .boton-secundario:hover {
-    border-color: var(--color-principal);
-    background: var(--color-acento);
+    border-color: var(--color-acento);
+    background: rgba(54, 173, 163, 0.1);
     transform: translateY(-1px);
 }
 
@@ -642,8 +643,8 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 }
 
 .boton-atras:hover {
-    color: var(--color-principal);
-    border-color: var(--color-principal);
+    color: var(--color-acento);
+    border-color: var(--color-acento);
 }
 
 .boton-saltar {
@@ -802,7 +803,7 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--color-principal);
+    background: var(--color-acento);
 }
 
 .resultados-categoria--critico .resultados-lista-consejos li::before {
