@@ -71,11 +71,6 @@ export function useCuestionario(preguntas = bancoPreguntas) {
         mostrarResultados.value = false;
     }
 
-    function saltar() {
-        mostrarResultados.value = false;
-        pasoActual.value = 0;
-    }
-
     return {
         pasoActual,
         totalPasos,
@@ -92,6 +87,5 @@ export function useCuestionario(preguntas = bancoPreguntas) {
         retroceder,
         seleccionar,
         reiniciar,
-        saltar,
     };
 }

@@ -23,6 +23,69 @@ const porcentajeFinal = computed(() => c.porcentajeFinal.value);
 const porcentajeRef = computed(() => c.porcentajeFinal.value);
 const { nivel, claseCss } = useResultados(porcentajeRef);
 
+// Plan personalizado: acciones basadas en respuestas incorrectas
+const planPersonalizado = computed(() => {
+    if (!mostrarResultados.value) return [];
+    const acciones = [];
+    c.preguntas.forEach((pregunta, idx) => {
+        const respuesta = respuestas.value[idx];
+        if (respuesta === null) return;
+        const esCorrecta = pregunta.opciones[respuesta].correcta;
+        if (!esCorrecta && pregunta.accion) {
+            acciones.push({
+                categoria: pregunta.categoria,
+                accion: pregunta.accion,
+            });
+        }
+    });
+    return acciones;
+});
+
+// Texto para compartir
+const textoCompartir = computed(() => {
+    const emoji = nivel.value.nivel === "exito" ? "\u{1F3AF}" : nivel.value.nivel === "advertencia" ? "\u{26A0}\u{FE0F}" : "\u{1F6A8}";
+    let texto = `${emoji} AegisQuake - Diagnostico de Preparacion\n`;
+    texto += `Resultado: ${nivel.value.etiqueta} (${porcentajeFinal.value}%)\n\n`;
+    if (planPersonalizado.value.length > 0) {
+        texto += `Mi plan de accion:\n`;
+        planPersonalizado.value.forEach((a, i) => {
+            texto += `${i + 1}. [${a.categoria}] ${a.accion}\n`;
+        });
+    } else {
+        texto += `Estoy bien preparado! Conoces los protocolos basicos.\n`;
+    }
+    texto += `\nHaz tu diagnostico en AegisQuake`;
+    return texto;
+});
+
+async function compartirResultado() {
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "AegisQuake - Mi resultado",
+                text: textoCompartir.value,
+            });
+        } catch (e) {
+            // Usuario cancelo
+        }
+    } else {
+        // Fallback: copiar al portapapeles
+        try {
+            await navigator.clipboard.writeText(textoCompartir.value);
+            alert("Resultado copiado al portapapeles!");
+        } catch (e) {
+            // Fallback final
+            const textarea = document.createElement("textarea");
+            textarea.value = textoCompartir.value;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+            alert("Resultado copiado!");
+        }
+    }
+}
+
 function getEstadoOpcion(preguntaIdx, opcionIdx) {
     const respuesta = respuestas.value[preguntaIdx];
     if (respuesta === null || respuesta === undefined) return "normal";
@@ -275,6 +338,33 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                     </ul>
                 </div>
 
+                <div v-if="planPersonalizado.length > 0" class="plan-personalizado">
+                    <h4 class="plan-titulo">
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        Tu Plan de Preparación Personal
+                    </h4>
+                    <ul class="plan-lista">
+                        <li v-for="(item, idx) in planPersonalizado" :key="idx" class="plan-item">
+                            <span class="plan-categoria">{{ item.categoria }}</span>
+                            <span class="plan-accion">{{ item.accion }}</span>
+                        </li>
+                    </ul>
+                </div>
+
                 <div class="resultados-acciones">
                     <router-link to="/emergencia" class="boton boton-principal">
                         <svg
@@ -293,6 +383,25 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                         </svg>
                         Centro de Emergencia
                     </router-link>
+                    <button class="boton boton-secundario" @click="compartirResultado">
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="18" cy="5" r="3" />
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="19" r="3" />
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                        </svg>
+                        Compartir resultado
+                    </button>
                     <button class="boton boton-secundario" @click="reiniciar">
                         <svg
                             width="18"
@@ -706,6 +815,63 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 
 .resultados-categoria--exito .resultados-lista-consejos li::before {
     background: var(--color-exito);
+}
+
+.plan-personalizado {
+    margin: 0 var(--espacio-xl) var(--espacio-lg);
+    padding: var(--espacio-lg);
+    background: var(--color-fondo);
+    border-radius: var(--radio-lg);
+    border-left: 3px solid var(--color-acento);
+}
+
+.plan-titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-sm);
+    font-size: 0.95rem;
+    font-family: var(--fuente-titulos);
+    margin: 0 0 var(--espacio-md);
+    color: var(--color-texto);
+}
+
+.plan-lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-md);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.plan-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: var(--espacio-lg);
+    position: relative;
+}
+
+.plan-item::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--color-acento);
+    font-weight: 700;
+}
+
+.plan-categoria {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-acento);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.plan-accion {
+    font-size: 0.88rem;
+    color: var(--color-texto);
+    line-height: 1.5;
 }
 
 .resultados-acciones {

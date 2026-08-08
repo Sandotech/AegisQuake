@@ -6,6 +6,9 @@ import GraficaMini from "@/components/GraficaMini.vue";
 
 const {
     conectado,
+    conectando,
+    modoSimulacion,
+    errorConexion,
     horaActualizacion,
     nivelGlobal,
     motivoAlerta,
@@ -27,6 +30,8 @@ const {
     historial,
     iniciar,
     detener,
+    conectarESP32,
+    desconectarESP32,
 } = useMonitoreo();
 
 onMounted(iniciar);
@@ -64,6 +69,40 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
 
 <template>
     <div class="dashboard">
+        <!-- Banner de simulación -->
+        <div v-if="modoSimulacion" class="simulacion-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <div class="simulacion-banner__texto">
+                <strong>MODO SIMULACION</strong>
+                <span>Los datos son generados artificialmente. Conecta el ESP32 para datos en tiempo real.</span>
+            </div>
+            <button
+                class="simulacion-banner__btn"
+                :disabled="conectando"
+                @click="conectarESP32"
+            >
+                <svg v-if="!conectando" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>
+                </svg>
+                <span v-if="conectando" class="simulacion-spinner"></span>
+                {{ conectando ? "Conectando..." : "Conectar ESP32" }}
+            </button>
+        </div>
+
+        <!-- Banner de error de conexión -->
+        <div v-if="errorConexion && modoSimulacion" class="conexion-error">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            <span>{{ errorConexion }}</span>
+        </div>
+
         <section class="hero">
             <div class="hero__contenido">
                 <div class="hero__saludo">
@@ -75,18 +114,25 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
                 </div>
 
                 <div class="hero__estado">
-                    <div class="estado-card">
-                        <span class="estado-card__etiqueta">Conexión</span>
+                    <div class="estado-card" :class="{ 'estado-card--vivo': !modoSimulacion }">
+                        <span class="estado-card__etiqueta">Conexion</span>
                         <span
                             class="estado-card__valor"
-                            :class="{ 'estado-card__valor--activo': conectado }"
+                            :class="{ 'estado-card__valor--activo': !modoSimulacion }"
                         >
-                            {{ conectado ? "En vivo" : "Detenido" }}
+                            {{ modoSimulacion ? "Simulacion" : "EN VIVO" }}
                         </span>
                         <span class="estado-card__hora">
-                            Últ. dato {{ horaActualizacion }}
+                            Ult. dato {{ horaActualizacion }}
                         </span>
                     </div>
+                    <button
+                        v-if="!modoSimulacion"
+                        class="desconectar-btn"
+                        @click="desconectarESP32"
+                    >
+                        Desconectar
+                    </button>
                 </div>
             </div>
         </section>
@@ -267,6 +313,110 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
     max-width: 880px;
     margin: 0 auto;
     padding: var(--espacio-xl) var(--espacio-lg) var(--espacio-3xl);
+}
+
+/* ===== BANNER SIMULACIÓN ===== */
+.simulacion-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-md);
+    padding: var(--espacio-md) var(--espacio-lg);
+    background: rgba(253, 216, 53, 0.1);
+    border: 1px solid rgba(253, 216, 53, 0.3);
+    border-radius: var(--radio-lg);
+    margin-bottom: var(--espacio-xl);
+    color: var(--color-advertencia-oscuro);
+}
+
+.simulacion-banner__texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.simulacion-banner__texto strong {
+    font-size: 0.75rem;
+    font-weight: var(--font-bold);
+    letter-spacing: 0.05em;
+}
+
+.simulacion-banner__texto span {
+    font-size: 0.8rem;
+    color: var(--color-texto-secundario);
+}
+
+.simulacion-banner__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-acento);
+    color: #0a0c1e;
+    border: none;
+    border-radius: var(--radio-md);
+    font-weight: var(--font-bold);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transicion-rapida);
+    white-space: nowrap;
+    font-family: var(--fuente-principal);
+}
+
+.simulacion-banner__btn:hover:not(:disabled) {
+    background: #4dc4b9;
+    transform: translateY(-1px);
+}
+
+.simulacion-banner__btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.simulacion-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(10, 12, 30, 0.2);
+    border-top-color: #0a0c1e;
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.conexion-error {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-sm);
+    padding: var(--espacio-sm) var(--espacio-md);
+    background: var(--color-critico-claro);
+    color: var(--color-critico-oscuro);
+    border-radius: var(--radio-md);
+    margin-bottom: var(--espacio-md);
+    font-size: 0.85rem;
+}
+
+.desconectar-btn {
+    padding: 0.4rem 0.8rem;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radio-md);
+    font-size: 0.75rem;
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    transition: all var(--transicion-rapida);
+    font-family: var(--fuente-principal);
+}
+
+.desconectar-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.estado-card--vivo {
+    border-color: rgba(54, 173, 163, 0.3);
 }
 
 .hero {

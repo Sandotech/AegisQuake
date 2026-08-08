@@ -11,7 +11,7 @@ const routes = [
         path: "/inicio",
         name: "inicio",
         component: () => import("@/views/VistaInicio.vue"),
-        meta: { titulo: "Diagnóstico de Emergencias" },
+        meta: { titulo: "Diagnostico" },
     },
     {
         path: "/emergencia",
@@ -20,16 +20,16 @@ const routes = [
         meta: { titulo: "Centro de Emergencia" },
     },
     {
-        path: "/monitoreo",
-        name: "monitoreo",
-        component: () => import("@/views/VistaPrincipal.vue"),
-        meta: { titulo: "Panel de Monitoreo" },
-    },
-    {
         path: "/dashboard",
         name: "dashboard",
         component: () => import("@/views/VistaDashboard.vue"),
-        meta: { titulo: "Dashboard ESP32" },
+        meta: { titulo: "Dashboard" },
+    },
+    {
+        path: "/terremoto",
+        name: "terremoto",
+        component: () => import("@/views/VistaTerremoto.vue"),
+        meta: { titulo: "El Terremoto" },
     },
 ];
 
@@ -50,8 +50,8 @@ const router = createRouter({
 });
 
 router.afterEach((to) => {
-    const baseTitle = "Centro de Emergencia | Exposucre";
-    document.title = to.meta.titulo ? `${to.meta.titulo} | Exposucre` : baseTitle;
+    const baseTitle = "AegisQuake | Expo Sucre 2026";
+    document.title = to.meta.titulo ? `${to.meta.titulo} | AegisQuake` : baseTitle;
 });
 
 export default router;

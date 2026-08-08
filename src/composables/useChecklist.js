@@ -49,16 +49,6 @@ export function useChecklist() {
     );
     const nivel = computed(() => obtenerNivel(porcentaje.value));
 
-    const offset = computed(
-        () => CIRCUNFERENCIA - (CIRCUNFERENCIA * porcentaje.value) / 100
-    );
-
-    const colorAnillo = computed(() => {
-        if (porcentaje.value < 30) return "var(--color-critico)";
-        if (porcentaje.value < 70) return "var(--color-advertencia-oscuro)";
-        return "var(--color-exito)";
-    });
-
     function alternar(indice) {
         const nuevo = [...estados.value];
         nuevo[indice] = !nuevo[indice];
@@ -74,10 +64,7 @@ export function useChecklist() {
         hechos,
         porcentaje,
         nivel,
-        offset,
-        colorAnillo,
         total: TOTAL_ITEMS,
-        circunferencia: CIRCUNFERENCIA,
         alternar,
         reiniciar,
     };
