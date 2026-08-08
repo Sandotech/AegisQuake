@@ -1,13 +1,15 @@
 <script setup>
 import { useRouter } from "vue-router";
 import { computed } from "vue";
-import { useConfiguracionStore } from "@/stores/configuracion";
 import BtnTema from "@/components/BtnTema.vue";
 
 const router = useRouter();
-const config = useConfiguracionStore();
 
-const mostrarBotonVolver = computed(() => router.currentRoute.value.name !== "inicio");
+const RUTAS_SIN_VOLVER = ["inicio", "expo-sucre-landing"];
+
+const mostrarBotonVolver = computed(
+    () => !RUTAS_SIN_VOLVER.includes(router.currentRoute.value.name)
+);
 
 function irA(ruta) {
     router.push(ruta);
@@ -34,22 +36,17 @@ function irA(ruta) {
                                 y2="36"
                                 gradientUnits="userSpaceOnUse"
                             >
-                                <stop offset="0" stop-color="#36ADA3" />
-                                <stop offset="1" stop-color="#2F578A" />
+                                <stop offset="0" stop-color="#121358" />
+                                <stop offset="1" stop-color="#36ADA3" />
                             </linearGradient>
                         </defs>
-                        <rect width="36" height="36" rx="8" fill="url(#logoGrad)" />
-                        <path
-                            d="M18 9L9 25H27L18 9Z"
-                            fill="white"
-                            fill-opacity="0.95"
-                        />
-                        <circle cx="18" cy="22" r="2" fill="white" />
+                        <path d="M18 2 C18 2 30 4 30 14 L30 22 C30 28 24 33 18 34 C12 33 6 28 6 22 L6 14 C6 4 18 2 18 2Z" fill="url(#logoGrad)" />
+                        <polyline points="9,18 12,18 14,13 16,23 18,15 20,20 22,18 27,18" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </span>
                 <span class="marca__texto">
-                    <span class="marca__titulo">Centro de Emergencia</span>
-                    <span class="marca__subtitulo">Tu guía personal</span>
+                    <span class="marca__titulo">AegisQuake</span>
+                    <span class="marca__subtitulo">Sistema de Alerta Temprana</span>
                 </span>
             </a>
 
@@ -100,10 +97,10 @@ function irA(ruta) {
                 </router-link>
                 <router-link
                     v-else-if="router.currentRoute.value.name === 'emergencia'"
-                    to="/monitoreo"
+                    to="/dashboard"
                     class="icono-boton"
-                    aria-label="Ir a Panel de Monitoreo"
-                    title="Panel de Monitoreo"
+                    aria-label="Ir a Dashboard"
+                    title="Dashboard"
                 >
                     <svg
                         width="18"

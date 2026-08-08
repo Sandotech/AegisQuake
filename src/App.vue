@@ -2,9 +2,6 @@
 import AppHeader from "@/components/AppHeader.vue";
 import AppFooter from "@/components/AppFooter.vue";
 import FabEmergencia from "@/components/FabEmergencia.vue";
-import { useConfiguracionStore } from "@/stores/configuracion";
-
-const config = useConfiguracionStore();
 </script>
 
 <template>

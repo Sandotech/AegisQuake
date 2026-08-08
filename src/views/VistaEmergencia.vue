@@ -2,16 +2,15 @@
 import { ref, computed } from "vue";
 import { usePreparacionStore } from "@/stores/preparacion";
 import { useContactos } from "@/composables/useContactos";
-import { useConfiguracionStore } from "@/stores/configuracion";
 import GuiaCard from "@/components/GuiaCard.vue";
 import ContadorProgreso from "@/components/ContadorProgreso.vue";
 import CategoriaChecklist from "@/components/CategoriaChecklist.vue";
 import TarjetaAuxilio from "@/components/TarjetaAuxilio.vue";
 import ContactoCard from "@/components/ContactoCard.vue";
+import { exportarChecklistPNG, exportarContactosVCF } from "@/utils/exportar";
 
 const preparacion = usePreparacionStore();
 const { contactos, actualizar } = useContactos();
-const config = useConfiguracionStore();
 
 const guiaActiva = ref("sismo");
 
@@ -278,6 +277,18 @@ function llamarContacto(telefono) {
         window.location.href = `tel:${telefono.trim()}`;
     }
 }
+
+function descargarChecklist() {
+    exportarChecklistPNG(categoriasChecklist, preparacion.estados);
+}
+
+const hayContactosConTelefono = computed(() =>
+    Object.values(contactos.value).some((c) => c.telefono && c.telefono.trim())
+);
+
+function descargarContactos() {
+    exportarContactosVCF(contactos.value);
+}
 </script>
 
 <template>
@@ -326,33 +337,6 @@ function llamarContacto(telefono) {
                             <small>Emergencias</small>
                         </span>
                     </a>
-                    <button
-                        class="accion-rapida accion-rapida--secundario"
-                        @click="config.alternarLinterna"
-                    >
-                        <span class="accion-rapida__icono">
-                            <svg
-                                width="20"
-                                height="20"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <path
-                                    d="M18 6c0-1.1-.9-2-2-2H8C6.9 4 6 4.9 6 6v3c0 .55.45 1 1 1h10c.55 0 1-.45 1-1V6z"
-                                />
-                                <path d="M7 10v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9" />
-                                <path d="M9 16h6" />
-                            </svg>
-                        </span>
-                        <span class="accion-rapida__texto">
-                            <strong>Linterna</strong>
-                            <small>Iluminar pantalla</small>
-                        </span>
-                    </button>
                 </div>
             </div>
         </section>
@@ -431,6 +415,26 @@ function llamarContacto(telefono) {
                         @toggle="(i) => preparacion.alternar(i)"
                     />
                 </div>
+
+                <div class="mochila-acciones">
+                    <button class="boton boton-secundario" @click="descargarChecklist">
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Descargar mi lista
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -479,6 +483,27 @@ function llamarContacto(telefono) {
             <div class="contactos-personales">
                 <h3 class="contactos__subtitulo-seccion">Tus contactos personales</h3>
                 <p class="contactos__sub">Se guardan automáticamente en tu navegador.</p>
+
+                <button
+                    class="boton boton-secundario contactos-exportar"
+                    :disabled="!hayContactosConTelefono"
+                    @click="descargarContactos"
+                >
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    </svg>
+                    Guardar en mi teléfono (.vcf)
+                </button>
 
                 <div class="contactos-lista">
                     <div v-for="(contacto, clave) in contactos" :key="clave" class="contacto-input">
@@ -680,17 +705,6 @@ function llamarContacto(telefono) {
 .accion-rapida--critico:hover {
     transform: translateY(-2px);
     box-shadow: var(--sombra-lg);
-}
-
-.accion-rapida--secundario {
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.accion-rapida--secundario:hover {
-    background: rgba(255, 255, 255, 0.25);
 }
 
 .accion-rapida__icono {
@@ -895,6 +909,14 @@ function llamarContacto(telefono) {
     gap: var(--espacio-xl);
 }
 
+.mochila-acciones {
+    padding: 0 var(--espacio-xl) var(--espacio-xl);
+}
+
+.mochila-acciones .boton {
+    width: 100%;
+}
+
 /* ===== AUXILIOS ===== */
 .auxilios-grid {
     display: grid;
@@ -927,7 +949,17 @@ function llamarContacto(telefono) {
 .contactos__sub {
     font-size: 0.85rem;
     color: var(--color-texto-secundario);
-    margin: 0 0 var(--espacio-lg);
+    margin: 0 0 var(--espacio-md);
+}
+
+.contactos-exportar {
+    margin-bottom: var(--espacio-lg);
+    font-size: 0.85rem;
+}
+
+.contactos-exportar:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .contactos-lista {

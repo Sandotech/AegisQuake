@@ -22,9 +22,6 @@
     --color-texto-secundario: #8890b5;
     --color-borde: #1e2240;
 
-    --title-bg: transparent;
-    --title-color: #e8eaf6;
-
     --fuente-principal: 'DM Sans', system-ui, -apple-system, sans-serif;
     --fuente-titulos: 'DM Sans', system-ui, -apple-system, sans-serif;
 
@@ -51,7 +48,6 @@
     --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
     --sombra-md: 0 4px 16px rgba(0, 0, 0, 0.25);
     --sombra-lg: 0 8px 30px rgba(0, 0, 0, 0.35);
-    --sombra-xl: 0 16px 48px rgba(0, 0, 0, 0.4);
 
     --transicion-rapida: 0.15s ease;
     --transicion-normal: 0.25s ease;
