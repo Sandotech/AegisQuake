@@ -24,7 +24,7 @@ function irA(ruta) {
                 @click.prevent="irA('/')"
             >
                 <span class="marca__logo" aria-hidden="true">
-                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
                         <defs>
                             <linearGradient
                                 id="logoGrad"
@@ -34,11 +34,11 @@ function irA(ruta) {
                                 y2="36"
                                 gradientUnits="userSpaceOnUse"
                             >
-                                <stop offset="0" stop-color="#E53935" />
-                                <stop offset="1" stop-color="#1B4EF5" />
+                                <stop offset="0" stop-color="#36ADA3" />
+                                <stop offset="1" stop-color="#2F578A" />
                             </linearGradient>
                         </defs>
-                        <rect width="36" height="36" rx="10" fill="url(#logoGrad)" />
+                        <rect width="36" height="36" rx="8" fill="url(#logoGrad)" />
                         <path
                             d="M18 9L9 25H27L18 9Z"
                             fill="white"
@@ -63,8 +63,8 @@ function irA(ruta) {
                     @click="irA('/')"
                 >
                     <svg
-                        width="20"
-                        height="20"
+                        width="18"
+                        height="18"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -84,8 +84,8 @@ function irA(ruta) {
                     title="Centro de Emergencia"
                 >
                     <svg
-                        width="20"
-                        height="20"
+                        width="18"
+                        height="18"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -106,8 +106,8 @@ function irA(ruta) {
                     title="Panel de Monitoreo"
                 >
                     <svg
-                        width="20"
-                        height="20"
+                        width="18"
+                        height="18"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -130,17 +130,20 @@ function irA(ruta) {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--color-superficie);
+    background: rgba(10, 12, 30, 0.85);
     border-bottom: 1px solid var(--color-borde);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: var(--sombra-sm);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+:global([data-theme="light"]) .encabezado {
+    background: rgba(255, 255, 255, 0.85);
 }
 
 .encabezado__interior {
     max-width: 880px;
     margin: 0 auto;
-    padding: var(--espacio-md) var(--espacio-lg);
+    padding: 0.75rem var(--espacio-lg);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -150,7 +153,7 @@ function irA(ruta) {
 .encabezado__marca {
     display: flex;
     align-items: center;
-    gap: var(--espacio-md);
+    gap: 0.75rem;
     text-decoration: none;
     color: inherit;
     flex: 1;
@@ -173,15 +176,16 @@ function irA(ruta) {
 
 .marca__titulo {
     font-family: var(--fuente-titulos);
-    font-weight: 700;
-    font-size: 1rem;
+    font-weight: var(--font-bold);
+    font-size: 0.95rem;
+    color: var(--color-texto);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .marca__subtitulo {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: var(--color-texto-secundario);
     white-space: nowrap;
     overflow: hidden;
@@ -190,29 +194,32 @@ function irA(ruta) {
 
 .encabezado__acciones {
     display: flex;
-    gap: var(--espacio-sm);
+    gap: 0.375rem;
     align-items: center;
     flex-shrink: 0;
 }
 
 .icono-boton {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: transparent;
-    border: 1px solid var(--color-borde);
+    border: none;
     border-radius: var(--radio-md);
-    color: var(--color-texto);
+    color: var(--color-texto-secundario);
     cursor: pointer;
     transition: all var(--transicion-rapida);
     text-decoration: none;
 }
 
 .icono-boton:hover {
-    background: var(--color-fondo);
-    border-color: var(--color-principal);
+    background: var(--color-acento);
+    color: var(--color-acento);
+}
+
+:global([data-theme="light"]) .icono-boton:hover {
     color: var(--color-principal);
 }
 

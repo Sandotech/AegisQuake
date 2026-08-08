@@ -21,7 +21,8 @@ defineProps({
     display: flex;
     align-items: center;
     gap: var(--espacio-sm);
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     padding: var(--espacio-md);
     border-radius: var(--radio-lg);
     backdrop-filter: blur(10px);
@@ -34,9 +35,9 @@ defineProps({
     justify-content: center;
     width: 36px;
     height: 36px;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(54, 173, 163, 0.2);
+    color: #36ADA3;
     border-radius: var(--radio-md);
-    color: white;
     flex-shrink: 0;
 }
 
@@ -50,11 +51,11 @@ defineProps({
 
 .hero-mini-tarjeta__info strong {
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: var(--font-semibold);
 }
 
 .hero-mini-tarjeta__info small {
     font-size: 0.7rem;
-    opacity: 0.8;
+    opacity: 0.7;
 }
 </style>

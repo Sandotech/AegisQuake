@@ -249,7 +249,7 @@ onUnmounted(() => {
 
 /* Reutiliza estilos del hero del emergencia */
 .hero {
-    background: linear-gradient(135deg, #1b4ef5 0%, #3874ff 50%, #5996ff 100%);
+    background: linear-gradient(135deg, #121358 0%, #232F72 50%, #2F578A 100%);
     border-radius: var(--radio-xl);
     padding: var(--espacio-2xl) var(--espacio-xl);
     color: white;
@@ -258,8 +258,8 @@ onUnmounted(() => {
     overflow: hidden;
 }
 
-:global([data-theme="dark"]) .hero {
-    background: linear-gradient(135deg, #0e2a9a 0%, #1b4ef5 100%);
+:global([data-theme="light"]) .hero {
+    background: linear-gradient(135deg, #121358 0%, #232F72 100%);
 }
 
 .hero__contenido {
@@ -332,7 +332,7 @@ onUnmounted(() => {
 }
 
 .estado-card__valor--activo {
-    color: #b9f6ca;
+    color: #36ADA3;
 }
 
 .seccion {
@@ -394,26 +394,27 @@ onUnmounted(() => {
 }
 
 .boton-principal {
-    background: var(--color-principal);
-    color: white;
+    background: var(--color-acento);
+    color: #0a0c1e;
+    font-weight: var(--font-bold);
     box-shadow: var(--sombra-md);
 }
 
 .boton-principal:hover {
-    background: var(--color-secundario);
+    background: #4dc4b9;
     transform: translateY(-2px);
     box-shadow: var(--sombra-lg);
 }
 
 .boton-secundario {
     background: transparent;
-    color: var(--color-principal);
+    color: var(--color-acento);
     border: 2px solid var(--color-borde);
 }
 
 .boton-secundario:hover {
-    border-color: var(--color-principal);
-    background: var(--color-acento);
+    border-color: var(--color-acento);
+    background: rgba(54, 173, 163, 0.1);
 }
 
 .sensores-grid {
@@ -440,10 +441,10 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-principal);
-    color: white;
+    background: var(--color-acento);
+    color: #0a0c1e;
     border-radius: var(--radio-md);
-    font-weight: 800;
+    font-weight: var(--font-extrabold);
     font-size: 0.85rem;
     flex-shrink: 0;
 }
@@ -495,18 +496,18 @@ onUnmounted(() => {
 }
 
 .control-card:hover {
-    border-color: var(--color-principal);
+    border-color: var(--color-acento);
     transform: translateY(-2px);
     box-shadow: var(--sombra-md);
 }
 
 .control-card--activo {
-    border-color: var(--color-exito);
-    background: var(--color-exito-claro);
+    border-color: var(--color-acento);
+    background: rgba(54, 173, 163, 0.1);
 }
 
 :global([data-theme="dark"]) .control-card--activo {
-    background: rgba(67, 160, 71, 0.15);
+    background: rgba(54, 173, 163, 0.15);
 }
 
 .control-card__titulo {

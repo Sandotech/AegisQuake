@@ -3,29 +3,58 @@
    ============================================ */
 
 [data-theme="dark"] {
-    --color-fondo: #0b0e1a;
-    --color-superficie: #161a2c;
-    --color-texto: #f1f3fa;
-    --color-texto-secundario: #9ba3b8;
-    --color-borde: #2a3047;
-    --color-acento: rgba(244, 206, 255, 0.12);
+    --color-fondo: #0a0c1e;
+    --color-superficie: #111427;
+    --color-texto: #e8eaf6;
+    --color-texto-secundario: #8890b5;
+    --color-borde: #1e2240;
+    --color-acento: rgba(54, 173, 163, 0.12);
 
-    --color-critico-claro: rgba(229, 57, 53, 0.15);
-    --color-advertencia-claro: rgba(253, 216, 53, 0.1);
-    --color-exito-claro: rgba(67, 160, 71, 0.12);
+    --color-critico-claro: rgba(229, 57, 53, 0.12);
+    --color-advertencia-claro: rgba(253, 216, 53, 0.08);
+    --color-exito-claro: rgba(54, 173, 163, 0.12);
 
-    /* Títulos: fondo negro en dark, texto blanco */
-    --title-bg: #000000;
-    --title-color: #ffffff;
+    --title-bg: transparent;
+    --title-color: #e8eaf6;
 
-    --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-    --sombra-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --sombra-md: 0 4px 16px rgba(0, 0, 0, 0.4);
     --sombra-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
-    --sombra-xl: 0 12px 40px rgba(0, 0, 0, 0.6);
+    --sombra-xl: 0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* ============================================
+   TEMA CLARO — Overrides
+   ============================================ */
+
+[data-theme="light"] {
+    --color-fondo: #f0f2f8;
+    --color-superficie: #ffffff;
+    --color-texto: #1a1c2e;
+    --color-texto-secundario: #5c6382;
+    --color-borde: #d8dbe8;
+    --color-acento: rgba(54, 173, 163, 0.08);
+
+    --color-critico-claro: rgba(229, 57, 53, 0.08);
+    --color-advertencia-claro: rgba(253, 216, 53, 0.12);
+    --color-exito-claro: rgba(54, 173, 163, 0.08);
+
+    --title-bg: #ffffff;
+    --title-color: #1a1c2e;
+
+    --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --sombra-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --sombra-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
+    --sombra-xl: 0 12px 40px rgba(0, 0, 0, 0.12);
 }
 
 /* Fondo base en modo oscuro */
 [data-theme="dark"] body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+[data-theme="light"] body {
     background-color: var(--color-fondo);
     color: var(--color-texto);
 }

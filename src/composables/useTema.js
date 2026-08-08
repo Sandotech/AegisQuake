@@ -14,7 +14,7 @@ function obtenerTemaInicial() {
     } catch (e) {
         // localStorage no disponible
     }
-    return "light";
+    return "dark";
 }
 
 const tema = ref(obtenerTemaInicial());

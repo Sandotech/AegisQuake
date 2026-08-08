@@ -51,7 +51,7 @@ defineProps({
 }
 
 .contacto-card:hover {
-    border-color: var(--color-principal);
+    border-color: var(--color-acento);
     transform: translateY(-2px);
     box-shadow: var(--sombra-md);
 }
