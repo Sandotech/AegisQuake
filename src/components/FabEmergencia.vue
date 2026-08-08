@@ -1,7 +1,4 @@
 <script setup>
-import { useConfiguracionStore } from "@/stores/configuracion";
-
-const config = useConfiguracionStore();
 </script>
 
 <template>

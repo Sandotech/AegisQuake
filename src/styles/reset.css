@@ -41,3 +41,27 @@ a {
 ul, ol {
     list-style: none;
 }
+
+/* Scrollbar personalizado */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-borde) var(--color-fondo);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-fondo);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-borde);
+    border-radius: var(--radio-completo);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-terciario);
+}
