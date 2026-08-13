@@ -133,10 +133,6 @@ function irA(ruta) {
     -webkit-backdrop-filter: blur(16px);
 }
 
-:global([data-theme="light"]) .encabezado {
-    background: rgba(255, 255, 255, 0.85);
-}
-
 .encabezado__interior {
     max-width: 880px;
     margin: 0 auto;
@@ -175,15 +171,23 @@ function irA(ruta) {
     font-family: var(--fuente-titulos);
     font-weight: var(--font-bold);
     font-size: 0.95rem;
-    color: var(--color-texto);
+    color: white;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
+:global([data-theme="dark"]) .marca__titulo {
+    color: white;
+}
+
+:global([data-theme="light"]) .marca__titulo {
+    color: white;
+}
+
 .marca__subtitulo {
     font-size: 0.7rem;
-    color: var(--color-texto-secundario);
+    color: rgba(255, 255, 255, 0.7);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -205,7 +209,7 @@ function irA(ruta) {
     background: transparent;
     border: none;
     border-radius: var(--radio-md);
-    color: var(--color-texto-secundario);
+    color: rgba(255, 255, 255, 0.7);
     cursor: pointer;
     transition: all var(--transicion-rapida);
     text-decoration: none;
@@ -213,11 +217,7 @@ function irA(ruta) {
 
 .icono-boton:hover {
     background: var(--color-acento);
-    color: var(--color-acento);
-}
-
-:global([data-theme="light"]) .icono-boton:hover {
-    color: var(--color-principal);
+    color: white;
 }
 
 @media (max-width: 480px) {
