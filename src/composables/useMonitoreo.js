@@ -44,7 +44,7 @@ const UMBRALES = {
 //   3) Hacer clic en "Conectar ESP32" desde el Dashboard
 // ============================================================================
 
-const IP_ESP32 = "ws://192.168.1.50:81"; // ← CAMBIAR A LA IP REAL DEL ESP32
+const IP_ESP32 = "ws://192.168.225.33:81"; // ← CAMBIAR A LA IP REAL DEL ESP32
 
 let socket = null;
 

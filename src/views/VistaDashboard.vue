@@ -474,6 +474,10 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
 
 .hero__estado {
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espacio-sm);
 }
 
 .estado-card {
