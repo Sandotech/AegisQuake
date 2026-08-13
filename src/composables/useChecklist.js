@@ -1,6 +1,6 @@
 import { ref, computed, watch } from "vue";
 
-const CHECKLIST_KEY = "expomierda_checklist_v2";
+const CHECKLIST_KEY = "aegisquake_checklist_v2";
 const TOTAL_ITEMS = 14;
 const CIRCUNFERENCIA = 2 * Math.PI * 60;
 
