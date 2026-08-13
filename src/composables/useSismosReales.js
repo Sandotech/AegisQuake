@@ -53,7 +53,7 @@ async function obtenerSismos() {
         sismos.value = datos.features.map((f) => ({
             id: f.id,
             magnitud: f.properties.mag,
-            lugar: f.properties.place || "Ubicacion desconocida",
+            lugar: f.properties.place || "Ubicación desconocida",
             tiempo: f.properties.time,
             tiempoRelativo: formatearTiempo(f.properties.time),
             url: f.properties.url,

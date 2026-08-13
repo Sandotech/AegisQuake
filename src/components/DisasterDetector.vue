@@ -14,7 +14,7 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
                 <h1 class="hero__brand">AegisQuake</h1>
                 <p class="hero__linea">
                     En un terremoto tienes <strong>10 segundos</strong>.<br />
-                    Este sistema esta disenado para que los uses bien.
+                    Este sistema está diseñado para que los uses bien.
                 </p>
                 <p class="hero__sub">
                     Sistema de alerta temprana de desastres naturales con sensores IoT.
@@ -27,9 +27,9 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
                         </svg>
                         Centro de Emergencia
                     </router-link>
-                    <a href="#como-funciona" class="hero__btn hero__btn--secundario">Ver como funciona</a>
+                    <a href="#como-funciona" class="hero__btn hero__btn--secundario">Ver cómo funciona</a>
                     <router-link to="/inicio" class="hero__btn hero__btn--terciario">
-                        Diagnostico rapido
+                        Diagnóstico rápido
                     </router-link>
                     <router-link to="/terremoto" class="hero__btn hero__btn--terciario">
                         Conoce la historia
@@ -44,21 +44,21 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
             <div class="seccion__interior">
                 <div class="seccion__header">
                     <span class="seccion__etiqueta">El problema</span>
-                    <h2 class="seccion__titulo">El riesgo no es teorico</h2>
+                    <h2 class="seccion__titulo">El riesgo no es teórico</h2>
                     <p class="seccion__sub">
-                        Venezuela y el Caribe estan en una zona de alta actividad sismica.
-                        Los desastres no avisan, pero la tecnologia puede dar-te esos segundos que cambian todo.
+                        Venezuela y el Caribe están en una zona de alta actividad sísmica.
+                        Los desastres no avisan, pero la tecnología puede darte esos segundos que cambian todo.
                     </p>
                 </div>
 
                 <div class="problema-stats">
                     <div class="stat-card">
                         <span class="stat-card__numero">15+</span>
-                        <span class="stat-card__label">Eventos sismicos significativos al ano en la region</span>
+                        <span class="stat-card__label">Eventos sísmicos significativos al año en la región</span>
                     </div>
                     <div class="stat-card">
                         <span class="stat-card__numero">72%</span>
-                        <span class="stat-card__label">De victimas podrian salvarse con aviso previo (ONU)</span>
+                        <span class="stat-card__label">De víctimas podrían salvarse con aviso previo (ONU)</span>
                     </div>
                     <div class="stat-card">
                         <span class="stat-card__numero">10s</span>
@@ -75,10 +75,10 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
             <div class="seccion__interior">
                 <div class="seccion__header">
                     <span class="seccion__etiqueta">En vivo</span>
-                    <h2 class="seccion__titulo">Sismos recientes en tu region</h2>
+                    <h2 class="seccion__titulo">Sismos recientes en tu región</h2>
                     <p class="seccion__sub">
-                        Datos en tiempo real del Servicio Geologico de Estados Unidos (USGS).
-                        El riesgo es actual, no historico.
+                        Datos en tiempo real del Servicio Geológico de Estados Unidos (USGS).
+                        El riesgo es actual, no histórico.
                     </p>
                 </div>
                 <SismosRecientes />
@@ -89,8 +89,8 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
         <section class="seccion" id="como-funciona">
             <div class="seccion__interior">
                 <div class="seccion__header">
-                    <span class="seccion__etiqueta">La solucion</span>
-                    <h2 class="seccion__titulo">Como funciona AegisQuake</h2>
+                    <span class="seccion__etiqueta">La solución</span>
+                    <h2 class="seccion__titulo">Cómo funciona AegisQuake</h2>
                     <p class="seccion__sub">
                         Procesamiento local, sin dependencia de internet.
                         Tus datos nunca salen de tu navegador.
@@ -120,10 +120,10 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
             <div class="seccion__interior">
                 <div class="seccion__header">
                     <span class="seccion__etiqueta">Sensores</span>
-                    <h2 class="seccion__titulo">Que detecta el sistema</h2>
+                    <h2 class="seccion__titulo">Qué detecta el sistema</h2>
                     <p class="seccion__sub">
-                        Cuatro sensores monitorean amenazas diferentes simultaneamente.
-                        Cada uno esta calibrado con umbrales cientificos.
+                        Cuatro sensores monitorean amenazas diferentes simultáneamente.
+                        Cada uno está calibrado con umbrales científicos.
                     </p>
                 </div>
 
@@ -140,7 +140,7 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
                             <strong>Amenaza:</strong> Olas de calor, sequias extremas, condiciones para incendios forestales.
                         </p>
                         <p class="sensor-card__desc">
-                            Umbral: 38C alerta, 42C critico (OSHA/NWS).
+                            Umbral: 38°C alerta, 42°C crítico (OSHA/NWS).
                         </p>
                     </div>
 
@@ -151,7 +151,7 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
                             </svg>
                         </div>
                         <h3 class="sensor-card__nombre">Sensor de Llama</h3>
-                        <span class="sensor-card__tipo">Deteccion Infrarroja</span>
+                        <span class="sensor-card__tipo">Detección Infrarroja</span>
                         <p class="sensor-card__amenaza">
                             <strong>Amenaza:</strong> Incendios en fase inicial. Detecta fuego antes de que se propage.
                         </p>
@@ -172,10 +172,10 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
                         <h3 class="sensor-card__nombre">MQ-2</h3>
                         <span class="sensor-card__tipo">Gas y Humo</span>
                         <p class="sensor-card__amenaza">
-                            <strong>Amenaza:</strong> Fugas de gas, humo invisible, combustion.
+                            <strong>Amenaza:</strong> Fugas de gas, humo invisible, combustión.
                         </p>
                         <p class="sensor-card__desc">
-                            Calibra automaticamente la linea base. Alerta cuando supera 1.3x (advertencia) o 2.5x (critico).
+                            Calibra automáticamente la línea base. Alerta cuando supera 1.3x (advertencia) o 2.5x (crítico).
                         </p>
                     </div>
 
@@ -186,12 +186,12 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
                             </svg>
                         </div>
                         <h3 class="sensor-card__nombre">MPU6050</h3>
-                        <span class="sensor-card__tipo">Acelerometro y Giroscopio</span>
+                        <span class="sensor-card__tipo">Acelerómetro y Giroscopio</span>
                         <p class="sensor-card__amenaza">
                             <strong>Amenaza:</strong> Sismos, vibraciones anormales, deslizamientos.
                         </p>
                         <p class="sensor-card__desc">
-                            Clasifica intensidad segun la escala de Mercalli Modificada (MMI).
+                            Clasifica intensidad según la escala de Mercalli Modificada (MMI).
                         </p>
                     </div>
                 </div>
@@ -203,15 +203,15 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
             <div class="seccion__interior">
                 <div class="cta-final">
                     <h2 class="cta-final__titulo">
-                        Quieres saber si estas preparado?
+                        ¿Quieres saber si estás preparado?
                     </h2>
                     <p class="cta-final__sub">
-                        Responde 4 preguntas rapidas y descubre tu nivel de preparacion
+                        Responde 4 preguntas rápidas y descubre tu nivel de preparación
                         ante emergencias naturales.
                     </p>
                     <div class="cta-final__acciones">
                         <router-link to="/inicio" class="cta-final__btn">
-                            Comenzar diagnostico
+                            Comenzar diagnóstico
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                                 <polyline points="12 5 19 12 12 19"/>
@@ -230,7 +230,7 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
             <div class="seccion__interior">
                 <div class="seccion__header">
                     <span class="seccion__etiqueta">Hardware</span>
-                    <h2 class="seccion__titulo">El corazon del sistema</h2>
+                    <h2 class="seccion__titulo">El corazón del sistema</h2>
                 </div>
 
                 <div class="micro-card">
@@ -239,13 +239,13 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
                         <span class="micro-card__tag">Dual Core 240MHz</span>
                     </div>
                     <p class="micro-card__desc">
-                        Procesamiento de alto rendimiento y conectividad para la adquisicion
-                        continua de datos telemetricos. Todo el analisis se realiza localmente.
+                        Procesamiento de alto rendimiento y conectividad para la adquisición
+                        contínua de datos telemétricos. Todo el análisis se realiza localmente.
                     </p>
                     <div class="micro-card__specs">
                         <div class="spec">
                             <span class="spec__valor">32-bit</span>
-                            <span class="spec__label">Nucleos</span>
+                            <span class="spec__label">Núcleos</span>
                         </div>
                         <div class="spec">
                             <span class="spec__valor">16 MB</span>

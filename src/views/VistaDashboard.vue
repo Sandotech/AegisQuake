@@ -77,7 +77,7 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
             </svg>
             <div class="simulacion-banner__texto">
-                <strong>MODO SIMULACION</strong>
+                <strong>MODO SIMULACIÓN</strong>
                 <span>Los datos son generados artificialmente. Conecta el ESP32 para datos en tiempo real.</span>
             </div>
             <button
@@ -115,15 +115,15 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
 
                 <div class="hero__estado">
                     <div class="estado-card" :class="{ 'estado-card--vivo': !modoSimulacion }">
-                        <span class="estado-card__etiqueta">Conexion</span>
+                        <span class="estado-card__etiqueta">Conexión</span>
                         <span
                             class="estado-card__valor"
                             :class="{ 'estado-card__valor--activo': !modoSimulacion }"
                         >
-                            {{ modoSimulacion ? "Simulacion" : "EN VIVO" }}
+                            {{ modoSimulacion ? "Simulación" : "EN VIVO" }}
                         </span>
                         <span class="estado-card__hora">
-                            Ult. dato {{ horaActualizacion }}
+                            Últ. dato {{ horaActualizacion }}
                         </span>
                     </div>
                     <button
