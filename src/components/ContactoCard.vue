@@ -116,4 +116,14 @@ defineProps({
     justify-content: center;
     color: white;
 }
+
+/* Light theme overrides: ensure white overlays don't disappear on light backgrounds */
+:global([data-theme="light"]) .contacto-card--destacado .contacto-card__info small {
+    color: rgba(10, 12, 30, 0.8);
+}
+
+:global([data-theme="light"]) .contacto-card__icono {
+    background: rgba(10, 12, 30, 0.06);
+    color: var(--color-texto);
+}
 </style>

@@ -480,72 +480,7 @@ function descargarContactos() {
                 <ContactoCard numero="0800" nombre="Cruz Roja" subtitulo="Ambulancias y auxilios" href="tel:0800" />
             </div>
 
-            <div class="contactos-personales">
-                <h3 class="contactos__subtitulo-seccion">Tus contactos personales</h3>
-                <p class="contactos__sub">Se guardan automáticamente en tu navegador.</p>
-
-                <button
-                    class="boton boton-secundario contactos-exportar"
-                    :disabled="!hayContactosConTelefono"
-                    @click="descargarContactos"
-                >
-                    <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    >
-                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-                    </svg>
-                    Guardar en mi teléfono (.vcf)
-                </button>
-
-                <div class="contactos-lista">
-                    <div v-for="(contacto, clave) in contactos" :key="clave" class="contacto-input">
-                        <input
-                            type="text"
-                            class="contacto-input__campo"
-                            :placeholder="`Nombre (ej: ${clave === 'contacto1' ? 'Mamá' : clave === 'contacto2' ? 'Papá' : 'Vecino'})`"
-                            :value="contacto.nombre"
-                            @input="toggleContacto(clave, 'nombre', $event.target.value)"
-                        />
-                        <input
-                            type="tel"
-                            class="contacto-input__campo contacto-input__campo--tel"
-                            placeholder="0412-1234567"
-                            :value="contacto.telefono"
-                            @input="toggleContacto(clave, 'telefono', $event.target.value)"
-                        />
-                        <a
-                            href="#"
-                            class="contacto-input__llamar"
-                            :class="{ 'contacto-input__llamar--inactivo': !contacto.telefono.trim() }"
-                            :aria-disabled="!contacto.telefono.trim()"
-                            @click.prevent="llamarContacto(contacto.telefono)"
-                        >
-                            <svg
-                                width="18"
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <path
-                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                                />
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <!-- Sección de contactos personales eliminada por petición del usuario -->
         </section>
 
         <footer class="emergencia__footer">
@@ -559,7 +494,7 @@ function descargarContactos() {
 
 <style scoped>
 .emergencia {
-    max-width: 880px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: var(--espacio-xl) var(--espacio-lg) var(--espacio-3xl);
 }
@@ -652,6 +587,24 @@ function descargarContactos() {
     flex-direction: column;
     gap: 0.2rem;
     color: white;
+}
+
+/* Light theme overrides */
+:global([data-theme="light"]) .hero__etiqueta {
+    background: rgba(10, 12, 30, 0.04);
+    color: var(--color-texto);
+}
+
+:global([data-theme="light"]) .hero__subtitulo {
+    color: var(--color-texto-secundario);
+}
+
+:global([data-theme="light"]) .hero__estado {
+    background: rgba(10, 12, 30, 0.03);
+}
+
+:global([data-theme="light"]) .hero__estado-info {
+    color: var(--color-texto);
 }
 
 .hero__estado-etiqueta {

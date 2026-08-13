@@ -115,6 +115,16 @@ defineProps({
     margin: 0;
 }
 
+/* Light theme adjustments */
+:global([data-theme="light"]) .guia-card__categoria {
+    background: rgba(10, 12, 30, 0.04);
+    color: var(--color-texto);
+}
+
+:global([data-theme="light"]) .guia-card__descripcion {
+    color: var(--color-texto-secundario);
+}
+
 .guia-card__hero-decoracion {
     flex-shrink: 0;
     color: white;

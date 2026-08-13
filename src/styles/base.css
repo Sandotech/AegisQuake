@@ -52,9 +52,28 @@ p {
     border: 1px solid var(--color-borde);
 }
 
-.boton-secundario:hover {
-    border-color: var(--color-acento);
-    background: var(--color-exito-claro);
+/* Light theme: use translucent accent fill for better contrast on white */
+[data-theme="light"] .boton-secundario {
+    background: var(--color-acento-translucent);
+    color: #0a0c1e;
+    border-color: rgba(54, 173, 163, 0.16);
+}
+
+[data-theme="light"] .boton-secundario:hover {
+    background: rgba(54, 173, 163, 0.22);
+    border-color: rgba(54, 173, 163, 0.28);
+    color: #0a0c1e;
+}
+
+/* Dark theme: keep transparent with subtle border for contrast */
+[data-theme="dark"] .boton-secundario {
+    background: transparent;
+    color: var(--color-texto);
+    border-color: var(--color-borde);
+}
+
+[data-theme="dark"] .boton-secundario:hover {
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .boton-saltar {
@@ -66,4 +85,10 @@ p {
 
 .boton-saltar:hover {
     color: var(--color-acento);
+}
+
+/* Make small 'saltar' buttons more visible on light theme */
+[data-theme="light"] .boton-saltar:hover {
+    color: #0a0c1e;
+    background: var(--color-acento-translucent);
 }

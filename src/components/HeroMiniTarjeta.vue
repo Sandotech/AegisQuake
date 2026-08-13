@@ -49,6 +49,16 @@ defineProps({
     min-width: 0;
 }
 
+/* Light theme overrides */
+:global([data-theme="light"]) .hero-mini-tarjeta {
+    background: rgba(10, 12, 30, 0.03);
+    border: 1px solid rgba(10, 12, 30, 0.06);
+}
+
+:global([data-theme="light"]) .hero-mini-tarjeta__info {
+    color: var(--color-texto);
+}
+
 .hero-mini-tarjeta__info strong {
     font-size: 0.85rem;
     font-weight: var(--font-semibold);

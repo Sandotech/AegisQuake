@@ -503,6 +503,28 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
     color: white;
 }
 
+    /* Light theme overrides to keep overlays readable */
+    :global([data-theme="light"]) .desconectar-btn {
+        background: rgba(10, 12, 30, 0.04);
+        color: var(--color-texto);
+        border-color: rgba(10, 12, 30, 0.06);
+    }
+    :global([data-theme="light"]) .hero__etiqueta {
+        background: rgba(10, 12, 30, 0.04);
+        color: var(--color-texto);
+    }
+    :global([data-theme="light"]) .hero__subtitulo {
+        color: var(--color-texto-secundario);
+    }
+    :global([data-theme="light"]) .estado-card {
+        background: rgba(10, 12, 30, 0.03);
+        color: var(--color-texto);
+        border: 1px solid rgba(10, 12, 30, 0.04);
+    }
+    :global([data-theme="light"]) .estado-card__etiqueta {
+        color: var(--color-texto-secundario);
+    }
+
 .estado-card__valor--activo {
     color: #36ADA3;
 }

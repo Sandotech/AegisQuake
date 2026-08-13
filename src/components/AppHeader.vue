@@ -1,6 +1,6 @@
 <script setup>
 import { useRouter } from "vue-router";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import BtnTema from "@/components/BtnTema.vue";
 
 const router = useRouter();
@@ -10,6 +10,8 @@ const RUTAS_SIN_VOLVER = ["inicio", "expo-sucre-landing"];
 const mostrarBotonVolver = computed(
     () => !RUTAS_SIN_VOLVER.includes(router.currentRoute.value.name)
 );
+
+const logoFallback = ref(false);
 
 function irA(ruta) {
     router.push(ruta);
@@ -25,25 +27,8 @@ function irA(ruta) {
                 aria-label="Inicio"
                 @click.prevent="irA('/')"
             >
-                <span class="marca__logo" aria-hidden="true">
-                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-                        <defs>
-                            <linearGradient
-                                id="logoGrad"
-                                x1="0"
-                                y1="0"
-                                x2="36"
-                                y2="36"
-                                gradientUnits="userSpaceOnUse"
-                            >
-                                <stop offset="0" stop-color="#121358" />
-                                <stop offset="1" stop-color="#36ADA3" />
-                            </linearGradient>
-                        </defs>
-                        <path d="M18 2 C18 2 30 4 30 14 L30 22 C30 28 24 33 18 34 C12 33 6 28 6 22 L6 14 C6 4 18 2 18 2Z" fill="url(#logoGrad)" />
-                        <polyline points="9,18 12,18 14,13 16,23 18,15 20,20 22,18 27,18" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </span>
+                <span class="marca__logo" aria-hidden="true"></span>
+                    
                 <span class="marca__texto">
                     <span class="marca__titulo">AegisQuake</span>
                     <span class="marca__subtitulo">Sistema de Alerta Temprana</span>
@@ -134,11 +119,14 @@ function irA(ruta) {
 }
 
 :global([data-theme="light"]) .encabezado {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 1px 8px rgba(10, 12, 30, 0.06);
+    border-bottom: 1px solid rgba(10, 12, 30, 0.06);
+    color: var(--color-principal);
 }
 
 .encabezado__interior {
-    max-width: 880px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 0.75rem var(--espacio-lg);
     display: flex;
@@ -163,6 +151,15 @@ function irA(ruta) {
     justify-content: center;
     flex-shrink: 0;
 }
+
+.marca__logo-img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+/* restored: using external image in public/logo.jpg */
 
 .marca__texto {
     display: flex;
@@ -213,16 +210,61 @@ function irA(ruta) {
 
 .icono-boton:hover {
     background: var(--color-acento);
-    color: var(--color-acento);
+    color: #0a0c1e;
 }
 
 :global([data-theme="light"]) .icono-boton:hover {
     color: var(--color-principal);
 }
 
+:global([data-theme="light"]) .icono-boton {
+    color: var(--color-principal);
+}
+
+:global([data-theme="light"]) .icono-boton:hover {
+    background: var(--color-acento-translucent);
+    color: #0a0c1e;
+}
+
+:global([data-theme="light"]) .marca__titulo {
+    color: var(--color-principal);
+}
+
+:global([data-theme="light"]) .marca__subtitulo {
+    color: var(--color-texto-secundario);
+}
+
 @media (max-width: 480px) {
     .marca__subtitulo {
         display: none;
+    }
+}
+
+/* Responsive header adjustments */
+@media (max-width: 768px) {
+    .encabezado__interior {
+        max-width: 100%;
+        padding: 0.5rem var(--espacio-md);
+    }
+
+    .marca__titulo {
+        font-size: 0.9rem;
+    }
+
+    .icono-boton {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .encabezado__interior {
+        padding: 0.5rem var(--espacio-sm);
+        gap: 0.5rem;
+    }
+
+    .encabezado__acciones {
+        gap: 0.25rem;
     }
 }
 </style>

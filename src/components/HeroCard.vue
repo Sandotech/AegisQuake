@@ -88,6 +88,11 @@ defineProps({
     margin-right: auto;
 }
 
+/* Light theme: ensure description is readable on potential light backgrounds */
+:global([data-theme="light"]) .hero-card__descripcion {
+    color: var(--color-texto-secundario);
+}
+
 .hero-card__tarjetas,
 .hero-card__acciones {
     position: relative;

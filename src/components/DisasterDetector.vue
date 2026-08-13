@@ -3,6 +3,7 @@ import TimelineRiesgo from "@/components/TimelineRiesgo.vue";
 import SismosRecientes from "@/components/SismosRecientes.vue";
 import DiagramaSistema from "@/components/DiagramaSistema.vue";
 import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
+import { ref } from 'vue';
 </script>
 
 <template>
@@ -11,7 +12,9 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
         <header class="hero">
             <div class="hero__interior">
                 <div class="hero__badge">Expo Sucre 2026</div>
+                <!-- logo removed by request -->
                 <h1 class="hero__brand">AegisQuake</h1>
+                
                 <p class="hero__linea">
                     En un terremoto tienes <strong>10 segundos</strong>.<br />
                     Este sistema esta disenado para que los uses bien.
@@ -366,14 +369,26 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
 }
 
 .hero__btn--secundario {
-    background: transparent;
-    color: var(--color-texto-secundario);
-    border: 1px solid var(--color-borde);
+    background: var(--color-acento);
+    color: #0a0c1e;
+    border: 1px solid rgba(10,12,30,0.06);
 }
 
 .hero__btn--secundario:hover {
-    border-color: var(--color-acento);
-    color: var(--color-acento);
+    background: #2fa596;
+    color: #071017;
+    transform: translateY(-1px);
+}
+
+/* Dark theme: use subtle light fill and white text for contrast */
+:global([data-theme="dark"]) .hero__btn--secundario {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-texto);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+:global([data-theme="dark"]) .hero__btn--secundario:hover {
+    background: rgba(255, 255, 255, 0.06);
 }
 
 .hero__btn--terciario {
@@ -396,6 +411,24 @@ import ArquitecturaVisual from "@/components/ArquitecturaVisual.vue";
     height: 400px;
     background: radial-gradient(ellipse, rgba(54, 173, 163, 0.06) 0%, transparent 70%);
     pointer-events: none;
+}
+
+.hero__logo-full {
+    display: block;
+    margin: 0.6rem auto 1rem;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* restored: hero uses external /logo.jpg */
+
+.debug-logo-url {
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5rem;
 }
 
 /* ===== SECCIONES ===== */

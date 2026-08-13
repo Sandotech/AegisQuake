@@ -8,7 +8,8 @@
     --color-texto: #e8eaf6;
     --color-texto-secundario: #8890b5;
     --color-borde: #1e2240;
-    --color-acento: rgba(54, 173, 163, 0.12);
+    --color-acento: #36ADA3;
+    --color-acento-translucent: rgba(54, 173, 163, 0.12);
 
     --color-critico-claro: rgba(229, 57, 53, 0.12);
     --color-advertencia-claro: rgba(253, 216, 53, 0.08);
@@ -31,9 +32,10 @@
     --color-fondo: #f0f2f8;
     --color-superficie: #ffffff;
     --color-texto: #1a1c2e;
-    --color-texto-secundario: #5c6382;
+    --color-texto-secundario: #4a4f6a;
     --color-borde: #d8dbe8;
-    --color-acento: rgba(54, 173, 163, 0.08);
+    --color-acento: #36ADA3;
+    --color-acento-translucent: rgba(54, 173, 163, 0.08);
 
     --color-critico-claro: rgba(229, 57, 53, 0.08);
     --color-advertencia-claro: rgba(253, 216, 53, 0.12);
