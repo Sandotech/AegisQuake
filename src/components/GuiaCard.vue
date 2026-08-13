@@ -178,8 +178,8 @@ defineProps({
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: var(--color-texto);
-    color: white;
+    background: var(--color-fondo);
+    color: var(--color-texto);
     font-size: 0.9rem;
     font-weight: 800;
     flex-shrink: 0;
