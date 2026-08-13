@@ -5,36 +5,38 @@ defineProps({
     tiempo: { type: String, required: true },
     tipoTiempo: { type: String, default: "urgente" },
     pasos: { type: Array, required: true },
+    abierto: { type: Boolean, default: false },
 });
+
+defineEmits(["toggle"]);
 </script>
 
 <template>
-    <details class="aux-card">
-        <summary class="aux-card__resumen">
+    <div class="aux-card" :class="{ 'aux-card--abierto': abierto }">
+        <button class="aux-card__resumen" type="button" @click.stop="$emit('toggle')">
             <span class="aux-card__icono">{{ icono }}</span>
             <span class="aux-card__titulo">{{ titulo }}</span>
             <span class="aux-card__tiempo" :class="`aux-card__tiempo--${tipoTiempo}`">
                 {{ tiempo }}
             </span>
-        </summary>
-        <div class="aux-card__contenido">
-            <ol class="aux-card__pasos">
+        </button>
+        <div v-if="abierto" class="aux-card__contenido">
+            <ul class="aux-card__pasos">
                 <li v-for="(paso, idx) in pasos" :key="idx" v-html="paso"></li>
-            </ol>
+            </ul>
         </div>
-    </details>
+    </div>
 </template>
 
 <style scoped>
 .aux-card {
+    width: 100%;
     background: var(--color-superficie);
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-lg);
-    overflow: hidden;
-    transition: all var(--transicion-rapida);
 }
 
-.aux-card[open] {
+.aux-card--abierto {
     box-shadow: var(--sombra-md);
 }
 
@@ -44,13 +46,14 @@ defineProps({
     gap: var(--espacio-md);
     padding: var(--espacio-md);
     cursor: pointer;
-    list-style: none;
     user-select: none;
     transition: background var(--transicion-rapida);
-}
-
-.aux-card__resumen::-webkit-details-marker {
-    display: none;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    box-sizing: border-box;
 }
 
 .aux-card__resumen:hover {
@@ -103,18 +106,37 @@ defineProps({
 }
 
 .aux-card__contenido {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
     padding: 0 var(--espacio-md) var(--espacio-md);
 }
 
 .aux-card__pasos {
-    padding-left: var(--espacio-lg);
+    display: block;
+    width: 100%;
+    padding: 0;
     margin: 0;
+    box-sizing: border-box;
+    list-style: none;
 }
 
 .aux-card__pasos li {
-    padding: var(--espacio-xs) 0;
+    display: block;
+    width: 100%;
+    position: relative;
+    padding: var(--espacio-xs) 0 var(--espacio-xs) 1.5rem;
     font-size: 0.9rem;
     line-height: 1.5;
     color: var(--color-texto);
+    box-sizing: border-box;
+}
+
+.aux-card__pasos li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--color-texto-secundario);
+    font-weight: 600;
 }
 </style>
