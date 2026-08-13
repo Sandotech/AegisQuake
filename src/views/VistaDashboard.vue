@@ -107,7 +107,7 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
             <div class="hero__contenido">
                 <div class="hero__saludo">
                     <span class="hero__etiqueta">Panel de monitoreo</span>
-                    <h1 class="hero__titulo">Dashboard ESP32</h1>
+                    <h1 class="hero__titulo">Monitoreo ESP32</h1>
                     <p class="hero__subtitulo">
                         Monitoreo en tiempo real de los sensores conectados al sistema.
                     </p>

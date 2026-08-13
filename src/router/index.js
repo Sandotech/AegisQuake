@@ -20,10 +20,10 @@ const routes = [
         meta: { titulo: "Centro de Emergencia" },
     },
     {
-        path: "/dashboard",
-        name: "dashboard",
+        path: "/monitoreo",
+        name: "monitoreo",
         component: () => import("@/views/VistaDashboard.vue"),
-        meta: { titulo: "Dashboard" },
+        meta: { titulo: "Monitoreo" },
     },
     {
         path: "/terremoto",

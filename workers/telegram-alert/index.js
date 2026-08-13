@@ -1,4 +1,4 @@
-const APP_URL = "http://localhost:5173";
+const APP_URL = "https://aegisquake.netlify.app";
 
 export default {
     async fetch(request, env) {
