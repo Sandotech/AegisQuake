@@ -1,5 +1,6 @@
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import datosBase from "@/data/datos_arduino_placeholder.json";
+import { useTelegram } from "@/composables/useTelegram";
 
 const INTERVALO_MS = 2000;
 const MAX_HISTORIAL = 24;
@@ -10,8 +11,9 @@ const MAX_HISTORIAL = 24;
 //    En zona tropical el ambiente está en 28-35°C, así que solo
 //    se alerta por encima de lo que no es clima normal.
 //  - Vibración: escala Mercalli (MMI) ↔ aceleración pico del suelo
-//    (PGA, USGS). Advertencia 0.5 m/s² ≈ MMI IV (objetos vibran);
-//    crítico 1.5 m/s² ≈ MMI V (lo sienten casi todos, caen objetos).
+//    (PGA, USGS). Advertencia 1.0 m/s² ≈ MMI IV-V (se siente,
+//    objetos se mueven); crítico 4.0 m/s² ≈ MMI VI (difícil
+//    mantenerse en pie, daños leves).
 //  - Gas: ratio Rs/Ro como indica el datasheet del MQ-2. Se mide la
 //    línea base (Ro) al arrancar; el valor crudo no es confiable
 //    porque depende del circuito y del envejecimiento del sensor.
@@ -21,7 +23,7 @@ const MAX_HISTORIAL = 24;
 const UMBRALES = {
     temperatura: { advertencia: 38, critico: 42 }, // °C
     humedad: { advertencia: 90, critico: 95 }, // %
-    vibracion: { advertencia: 0.5, critico: 1.5 }, // m/s²
+    vibracion: { advertencia: 1.0, critico: 4.0 }, // m/s²
     gas: {
         ratioAdvertencia: 1.3, // Rs/Ro
         ratioCritico: 2.5, // Rs/Ro
@@ -201,6 +203,17 @@ const nivelGlobal = computed(() => {
     return "normal";
 });
 
+// Alertas Telegram: enviar cuando nivelGlobal cambia a "critico"
+const telegram = useTelegram();
+let nivelAnterior = nivelGlobal.value;
+
+watch(nivelGlobal, async (nuevo) => {
+    if (nuevo === "critico" && nivelAnterior !== "critico") {
+        await telegram.enviarAlerta(motivoAlerta.value);
+    }
+    nivelAnterior = nuevo;
+});
+
 const MENSAJES = {
     temperatura: {
         advertencia: "Temperatura por encima de los niveles aceptables",
@@ -245,7 +258,7 @@ const motivoAlerta = computed(() => {
 const porcTemp = computed(() => Math.min(100, (temperatura.value / 50) * 100));
 const porcHum = computed(() => Math.min(100, humedad.value));
 const porcGas = computed(() => Math.min(100, (gas.value / 1024) * 100));
-const porcSismo = computed(() => Math.min(100, (magnitudVibracion.value / 1.5) * 100));
+const porcSismo = computed(() => Math.min(100, (magnitudVibracion.value / 4.0) * 100));
 
 const horaActualizacion = computed(() => {
     if (!ultimaActualizacion.value) return "--:--:--";
