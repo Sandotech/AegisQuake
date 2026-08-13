@@ -1,6 +1,27 @@
 <script setup>
 const eventos = [
     {
+        fecha: "10 de agosto, 2026",
+        magnitud: 7.4,
+        lugar: "San José del Palmar, Colombia",
+        descripcion: "Potente terremoto en el occidente de Colombia. Se sintió en Bogotá, Cali y varias ciudades del Caribe.",
+        impacto: "Al menos 132 muertos y más de 500 heridos. Daños extensos en Risaralda, Valle del Cauca y Chocó.",
+    },
+    {
+        fecha: "24 de junio, 2026",
+        magnitud: 7.5,
+        lugar: "La Guaira, Venezuela",
+        descripcion: "Doble terremoto de magnitud 7.1 y 7.5 que sacudió la costa norte de Venezuela. El más devastador en la historia reciente del país.",
+        impacto: "Más de 920 muertos y 3,000 heridos. La Guaira y Caracas sufrieron colapsos de edificios y deslaves.",
+    },
+    {
+        fecha: "10 de junio, 2025",
+        magnitud: 6.3,
+        lugar: "Paratebueno, Colombia",
+        descripcion: "Terremoto en el centro de Colombia. Sentido con fuerza en Bogotá y Cundinamarca.",
+        impacto: "31 heridos. Daños estructurales en infraestructura local. Más de 1,300 réplicas registradas.",
+    },
+    {
         fecha: "28 de septiembre, 2022",
         magnitud: 7.6,
         lugar: "Islas Caimán",
@@ -13,27 +34,6 @@ const eventos = [
         lugar: "Sur de Haití",
         descripcion: "Destrucción masiva en el sur de Haití. Miles de víctimas fatales.",
         impacto: "2,248 muertos, 12,763 heridos. Recordatorio de la vulnerabilidad caribeña.",
-    },
-    {
-        fecha: "12 de enero, 2010",
-        magnitud: 7.0,
-        lugar: "Port-au-Prince, Haití",
-        descripcion: "El peor desastre natural en la historia del Caribe moderno.",
-        impacto: "230,000 muertos. Demostró que los segundos de aviso salvan vidas.",
-    },
-    {
-        fecha: "21 de agosto, 2018",
-        magnitud: 7.0,
-        lugar: "Islas del Caribe Sur",
-        descripcion: "Sentido fuertemente en Venezuela, Colombia y el Caribe.",
-        impacto: "Alertas de tsunami activadas. Pánico en ciudades costeras venezolanas.",
-    },
-    {
-        fecha: "29 de julio, 2018",
-        magnitud: 7.1,
-        lugar: "Oaxaca, México",
-        descripcion: "Terremoto profundo sentido en amplia zona. Más de 200 muertos.",
-        impacto: "Demostró que la profundidad importa: terremotos profundos se sienten lejos.",
     },
 ];
 

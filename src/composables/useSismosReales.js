@@ -32,6 +32,20 @@ function formatearTiempo(timestamp) {
     return new Date(timestamp).toLocaleDateString("es-VE", { day: "numeric", month: "short" });
 }
 
+function traducirLugar(place) {
+    if (!place) return "Ubicación desconocida";
+    return place
+        .replace(/\bof\b/gi, "de")
+        .replace(/\bN\b(?=\s|$)/g, "N")
+        .replace(/\bS\b(?=\s|$)/g, "S")
+        .replace(/\bE\b(?=\s|$)/g, "E")
+        .replace(/\bW\b/g, "O")
+        .replace(/\bNE\b/g, "NE")
+        .replace(/\bNW\b/g, "NO")
+        .replace(/\bSE\b/g, "SE")
+        .replace(/\bSW\b/g, "SO");
+}
+
 function clasificarMagnitud(mag) {
     if (mag >= 7) return { nivel: "critico", color: "var(--color-critico)", label: "Fuerte" };
     if (mag >= 5) return { nivel: "advertencia", color: "var(--color-advertencia-oscuro)", label: "Moderado" };
@@ -53,7 +67,7 @@ async function obtenerSismos() {
         sismos.value = datos.features.map((f) => ({
             id: f.id,
             magnitud: f.properties.mag,
-            lugar: f.properties.place || "Ubicación desconocida",
+            lugar: traducirLugar(f.properties.place),
             tiempo: f.properties.time,
             tiempoRelativo: formatearTiempo(f.properties.time),
             url: f.properties.url,

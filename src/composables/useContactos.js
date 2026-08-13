@@ -1,6 +1,6 @@
 import { ref, watch } from "vue";
 
-const CONTACTOS_KEY = "expomierda_contactos_v2";
+const CONTACTOS_KEY = "aegisquake_contactos_v2";
 
 function cargarContactos() {
     try {

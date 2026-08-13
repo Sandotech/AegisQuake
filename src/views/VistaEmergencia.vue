@@ -1,16 +1,17 @@
 <script setup>
 import { ref, computed } from "vue";
 import { usePreparacionStore } from "@/stores/preparacion";
-import { useContactos } from "@/composables/useContactos";
 import GuiaCard from "@/components/GuiaCard.vue";
 import ContadorProgreso from "@/components/ContadorProgreso.vue";
 import CategoriaChecklist from "@/components/CategoriaChecklist.vue";
 import TarjetaAuxilio from "@/components/TarjetaAuxilio.vue";
 import ContactoCard from "@/components/ContactoCard.vue";
-import { exportarChecklistPNG, exportarContactosVCF } from "@/utils/exportar";
+import { exportarChecklistPNG } from "@/utils/exportar";
+import { useTelegram } from "@/composables/useTelegram";
 
 const preparacion = usePreparacionStore();
-const { contactos, actualizar } = useContactos();
+const telegram = useTelegram();
+const auxilioAbierto = ref(null);
 
 const guiaActiva = ref("sismo");
 
@@ -268,26 +269,8 @@ const auxilios = [
     },
 ];
 
-function toggleContacto(clave, campo, valor) {
-    actualizar(clave, campo, valor);
-}
-
-function llamarContacto(telefono) {
-    if (telefono && telefono.trim()) {
-        window.location.href = `tel:${telefono.trim()}`;
-    }
-}
-
 function descargarChecklist() {
     exportarChecklistPNG(categoriasChecklist, preparacion.estados);
-}
-
-const hayContactosConTelefono = computed(() =>
-    Object.values(contactos.value).some((c) => c.telefono && c.telefono.trim())
-);
-
-function descargarContactos() {
-    exportarContactosVCF(contactos.value);
 }
 </script>
 
@@ -455,6 +438,8 @@ function descargarContactos() {
                     :tiempo="aux.tiempo"
                     :tipo-tiempo="aux.tipoTiempo"
                     :pasos="aux.pasos"
+                    :abierto="auxilioAbierto === aux.icono"
+                    @toggle="auxilioAbierto = auxilioAbierto === aux.icono ? null : aux.icono"
                 />
             </div>
         </section>
@@ -479,72 +464,43 @@ function descargarContactos() {
                 <ContactoCard numero="0800" nombre="Bomberos" subtitulo="Incendios y emergencias" href="tel:0800" />
                 <ContactoCard numero="0800" nombre="Cruz Roja" subtitulo="Ambulancias y auxilios" href="tel:0800" />
             </div>
+        </section>
 
-            <div class="contactos-personales">
-                <h3 class="contactos__subtitulo-seccion">Tus contactos personales</h3>
-                <p class="contactos__sub">Se guardan automáticamente en tu navegador.</p>
-
-                <button
-                    class="boton boton-secundario contactos-exportar"
-                    :disabled="!hayContactosConTelefono"
-                    @click="descargarContactos"
-                >
-                    <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    >
-                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+        <section class="seccion" id="telegram">
+            <div class="telegram-card">
+                <div class="telegram-card__icono">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 2L11 13"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
                     </svg>
-                    Guardar en mi teléfono (.vcf)
-                </button>
-
-                <div class="contactos-lista">
-                    <div v-for="(contacto, clave) in contactos" :key="clave" class="contacto-input">
-                        <input
-                            type="text"
-                            class="contacto-input__campo"
-                            :placeholder="`Nombre (ej: ${clave === 'contacto1' ? 'Mamá' : clave === 'contacto2' ? 'Papá' : 'Vecino'})`"
-                            :value="contacto.nombre"
-                            @input="toggleContacto(clave, 'nombre', $event.target.value)"
-                        />
-                        <input
-                            type="tel"
-                            class="contacto-input__campo contacto-input__campo--tel"
-                            placeholder="0412-1234567"
-                            :value="contacto.telefono"
-                            @input="toggleContacto(clave, 'telefono', $event.target.value)"
-                        />
-                        <a
-                            href="#"
-                            class="contacto-input__llamar"
-                            :class="{ 'contacto-input__llamar--inactivo': !contacto.telefono.trim() }"
-                            :aria-disabled="!contacto.telefono.trim()"
-                            @click.prevent="llamarContacto(contacto.telefono)"
-                        >
-                            <svg
-                                width="18"
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <path
-                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                                />
-                            </svg>
-                        </a>
-                    </div>
                 </div>
+
+                <h3 class="telegram-card__titulo">Alertas por Telegram</h3>
+                <p class="telegram-card__sub">Recibe alertas en tu celular cuando se detecte una emergencia crítica.</p>
+
+                <template v-if="telegram.configurado.value">
+                    <div class="telegram-card__conectado">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        Conectado — alertas activas
+                    </div>
+                </template>
+                <template v-else>
+                    <a
+                        class="telegram-card__cta"
+                        href="https://t.me/aegisquakebot?start=connect"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                        </svg>
+                        Conectar con Telegram
+                    </a>
+                </template>
             </div>
         </section>
 
@@ -919,9 +875,9 @@ function descargarContactos() {
 
 /* ===== AUXILIOS ===== */
 .auxilios-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--espacio-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-sm);
 }
 
 /* ===== CONTACTOS ===== */
@@ -932,90 +888,73 @@ function descargarContactos() {
     margin-bottom: var(--espacio-xl);
 }
 
-.contactos-personales {
+/* ===== TELEGRAM ===== */
+.telegram-card {
     background: var(--color-superficie);
     border-radius: var(--radio-xl);
-    padding: var(--espacio-xl);
+    padding: var(--espacio-xl) var(--espacio-xl) var(--espacio-lg);
     box-shadow: var(--sombra-sm);
-}
-
-.contactos__subtitulo-seccion {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin: 0 0 var(--espacio-xs);
-    color: var(--color-texto);
-}
-
-.contactos__sub {
-    font-size: 0.85rem;
-    color: var(--color-texto-secundario);
-    margin: 0 0 var(--espacio-md);
-}
-
-.contactos-exportar {
-    margin-bottom: var(--espacio-lg);
-    font-size: 0.85rem;
-}
-
-.contactos-exportar:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-.contactos-lista {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espacio-sm);
-}
-
-.contacto-input {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr auto;
-    gap: var(--espacio-sm);
-    align-items: center;
-}
-
-.contacto-input__campo {
-    padding: var(--espacio-sm) var(--espacio-md);
     border: 1px solid var(--color-borde);
-    border-radius: var(--radio-md);
-    font-family: var(--fuente-principal);
-    font-size: 0.9rem;
-    background: var(--color-fondo);
-    color: var(--color-texto);
-    transition: all var(--transicion-rapida);
-    min-width: 0;
+    text-align: center;
 }
 
-.contacto-input__campo:focus {
-    outline: none;
-    border-color: var(--color-acento);
-    background: var(--color-superficie);
-    box-shadow: 0 0 0 3px rgba(54, 173, 163, 0.15);
-}
-
-.contacto-input__llamar {
+.telegram-card__icono {
+    width: 52px;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: var(--color-acento);
-    color: #0a0c1e;
+    background: rgba(0, 136, 204, 0.12);
+    color: #0088cc;
+    border-radius: var(--radio-lg);
+    margin: 0 auto var(--espacio-md);
+}
+
+.telegram-card__titulo {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+    color: var(--color-texto);
+}
+
+.telegram-card__sub {
+    font-size: 0.85rem;
+    color: var(--color-texto-secundario);
+    margin: 0 0 var(--espacio-lg);
+    line-height: 1.4;
+}
+
+.telegram-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #0088cc;
+    color: white;
     border-radius: var(--radio-md);
+    font-weight: var(--font-semibold);
+    font-size: 0.95rem;
     text-decoration: none;
     transition: all var(--transicion-rapida);
-    flex-shrink: 0;
+    cursor: pointer;
+    margin-bottom: var(--espacio-md);
 }
 
-.contacto-input__llamar:hover {
-    background: #4dc4b9;
-    transform: scale(1.05);
+.telegram-card__cta:hover {
+    background: #006da3;
+    transform: translateY(-1px);
 }
 
-.contacto-input__llamar--inactivo {
-    opacity: 0.4;
-    pointer-events: none;
+.telegram-card__conectado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-exito-claro);
+    color: var(--color-exito-oscuro);
+    border-radius: var(--radio-md);
+    font-weight: var(--font-semibold);
+    font-size: 0.9rem;
 }
 
 /* ===== FOOTER ===== */
@@ -1066,11 +1005,7 @@ function descargarContactos() {
     }
 
     .auxilios-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contacto-input {
-        grid-template-columns: 1fr;
+        flex-direction: column;
     }
 }
 
@@ -1083,8 +1018,7 @@ function descargarContactos() {
         padding: var(--espacio-xl) var(--espacio-md);
     }
 
-    .mochila-categorias,
-    .contactos-personales {
+    .mochila-categorias {
         padding: var(--espacio-md);
     }
 

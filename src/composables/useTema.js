@@ -1,6 +1,6 @@
 import { ref, watch } from "vue";
 
-const TEMA_KEY = "expomierda_tema";
+const TEMA_KEY = "aegisquake_tema";
 
 function obtenerTemaInicial() {
     try {

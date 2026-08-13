@@ -301,7 +301,7 @@ const histVibracion = computed(() => historial.value.map((h) => h.vibracion));
                         <strong>Vibración</strong>
                         <span>{{ magnitudVibracion.toFixed(2) }}</span>
                     </div>
-                    <GraficaMini :datos="histVibracion" :maximo="1.5" color="var(--color-critico)" />
+                    <GraficaMini :datos="histVibracion" :maximo="4.0" color="var(--color-critico)" />
                 </div>
             </div>
         </section>
