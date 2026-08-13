@@ -163,6 +163,7 @@ const router = useRouter();
 .narrativa-cronologia {
     display: flex;
     flex-direction: column;
+    gap: var(--espacio-xl);
 }
 
 .cronologia-item {

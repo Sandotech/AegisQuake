@@ -3,23 +3,23 @@ const eventos = [
     {
         fecha: "28 de septiembre, 2022",
         magnitud: 7.6,
-        lugar: "Islas Caiman",
+        lugar: "Islas Caimán",
         descripcion: "Terremoto sentido en el Caribe. Alertas de tsunami para costa venezolana.",
-        impacto: "Sin victimas significativas en Venezuela, pero genero alerta en toda la region.",
+        impacto: "Sin víctimas significativas en Venezuela, pero generó alerta en toda la región.",
     },
     {
         fecha: "14 de agosto, 2021",
         magnitud: 7.2,
-        lugar: "Sud de Haiti",
-        descripcion: "Destruccion masiva en el sur de Haiti. Miles de victimas fatales.",
-        impacto: "2,248 muertos, 12,763 heridos. Recordatorio de la vulnerabilidad caribena.",
+        lugar: "Sur de Haití",
+        descripcion: "Destrucción masiva en el sur de Haití. Miles de víctimas fatales.",
+        impacto: "2,248 muertos, 12,763 heridos. Recordatorio de la vulnerabilidad caribeña.",
     },
     {
         fecha: "12 de enero, 2010",
         magnitud: 7.0,
-        lugar: "Port-au-Prince, Haiti",
+        lugar: "Port-au-Prince, Haití",
         descripcion: "El peor desastre natural en la historia del Caribe moderno.",
-        impacto: "230,000 muertos. Demostro que los segundos de aviso salvan vidas.",
+        impacto: "230,000 muertos. Demostró que los segundos de aviso salvan vidas.",
     },
     {
         fecha: "21 de agosto, 2018",
@@ -31,9 +31,9 @@ const eventos = [
     {
         fecha: "29 de julio, 2018",
         magnitud: 7.1,
-        lugar: "Oaxaca, Mexico",
-        descripcion: "Terremoto profundo sentido en amplia zona. Mas de 200 muertos.",
-        impacto: "Demostro que la profundidad importa: terremotos profundos se sienten lejos.",
+        lugar: "Oaxaca, México",
+        descripcion: "Terremoto profundo sentido en amplia zona. Más de 200 muertos.",
+        impacto: "Demostró que la profundidad importa: terremotos profundos se sienten lejos.",
     },
 ];
 

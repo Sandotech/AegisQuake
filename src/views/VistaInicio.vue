@@ -44,17 +44,17 @@ const planPersonalizado = computed(() => {
 // Texto para compartir
 const textoCompartir = computed(() => {
     const emoji = nivel.value.nivel === "exito" ? "\u{1F3AF}" : nivel.value.nivel === "advertencia" ? "\u{26A0}\u{FE0F}" : "\u{1F6A8}";
-    let texto = `${emoji} AegisQuake - Diagnostico de Preparacion\n`;
+    let texto = `${emoji} AegisQuake - Diagnóstico de Preparación\n`;
     texto += `Resultado: ${nivel.value.etiqueta} (${porcentajeFinal.value}%)\n\n`;
     if (planPersonalizado.value.length > 0) {
-        texto += `Mi plan de accion:\n`;
+        texto += `Mi plan de acción:\n`;
         planPersonalizado.value.forEach((a, i) => {
             texto += `${i + 1}. [${a.categoria}] ${a.accion}\n`;
         });
     } else {
-        texto += `Estoy bien preparado! Conoces los protocolos basicos.\n`;
+        texto += `¡Estoy bien preparado! Conoces los protocolos básicos.\n`;
     }
-    texto += `\nHaz tu diagnostico en AegisQuake`;
+    texto += `\nHaz tu diagnóstico en AegisQuake`;
     return texto;
 });
 
@@ -66,7 +66,7 @@ async function compartirResultado() {
                 text: textoCompartir.value,
             });
         } catch (e) {
-            // Usuario cancelo
+            // Usuario canceló
         }
     } else {
         // Fallback: copiar al portapapeles
@@ -689,6 +689,12 @@ const iconoEscudo = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 
 .resultados-categoria--advertencia .resultados-superior {
     background: linear-gradient(135deg, #f57f17 0%, #fdd835 100%);
+    color: #1a1c2e;
+}
+
+.resultados-categoria--advertencia .resultados-porcentaje,
+.resultados-categoria--advertencia .resultados-etiqueta {
+    color: #1a1c2e;
 }
 
 .resultados-categoria--exito .resultados-superior {

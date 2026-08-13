@@ -60,10 +60,7 @@ const config = useConfiguracionStore();
 
 .icono-boton:hover {
     background: var(--color-acento);
-    color: var(--color-acento);
+    color: white;
 }
 
-:global([data-theme="light"]) .icono-boton:hover {
-    color: var(--color-principal);
-}
 </style>
