@@ -24,10 +24,39 @@ import FabEmergencia from "@/components/FabEmergencia.vue";
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    background-color: var(--color-fondo);
 }
 
 .app__main {
     flex: 1;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    box-shadow: 0 0 0 1px var(--color-borde);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Make layout fluid on smaller screens */
+@media (max-width: 768px) {
+    .app {
+        align-items: stretch;
+    }
+
+    .app__main {
+        max-width: 100%;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+    }
+}
+
+@media (max-width: 480px) {
+    .app__main {
+        padding: 0;
+    }
 }
 
 .fade-enter-active,

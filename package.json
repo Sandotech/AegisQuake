@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Centro de Emergencia - Plataforma de diagnóstico y guías de actuación ante emergencias naturales",
   "scripts": {
+    "predev": "node scripts/fix-logo.js",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
