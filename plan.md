@@ -237,7 +237,7 @@ El ESP32 levanta un servidor WebSocket en el puerto 81 y transmite JSON cada 200
 ### Codigo en `useMonitoreo.js`
 
 ```javascript
-const IP_ESP32 = "ws://192.168.1.50:81"; // CAMBIAR A LA IP REAL
+const IP_ESP32 = "ws://192.168.225.33:81"; // CAMBIAR A LA IP REAL
 
 function conectarESP32() {
     socket = new WebSocket(IP_ESP32);
