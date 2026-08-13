@@ -25,7 +25,6 @@ const anio = new Date().getFullYear();
                 <router-link to="/inicio">Diagnóstico</router-link>
                 <router-link to="/emergencia">Centro de Emergencia</router-link>
                 <router-link to="/monitoreo">Monitoreo</router-link>
-                <router-link to="/dashboard">Dashboard</router-link>
             </div>
 
             <div class="app-footer__emergencia">

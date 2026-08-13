@@ -97,10 +97,10 @@ function irA(ruta) {
                 </router-link>
                 <router-link
                     v-else-if="router.currentRoute.value.name === 'emergencia'"
-                    to="/dashboard"
+                    to="/monitoreo"
                     class="icono-boton"
-                    aria-label="Ir a Dashboard"
-                    title="Dashboard"
+                    aria-label="Ir a Monitoreo"
+                    title="Monitoreo"
                 >
                     <svg
                         width="18"
